@@ -1,0 +1,11 @@
+.DS_Store
+.syncthing.*
+*.tmp
+.env
+.env.*
+node_modules/
+# 原始高清素材不进仓库
+*.png
+*.mp4
+*.mov
+*.zip
