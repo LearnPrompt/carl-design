@@ -6,7 +6,7 @@
 npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 ```
 
-An AI design and film-directing skill suite for visual and video creators: turning field-tested **color judgment, poster edits, AI film direction, reference-asset architecture, and shot verification** into reusable agent workflows.
+An AI design, film-directing, and 3D-asset skill suite for visual and video creators: turning field-tested **color judgment, poster edits, AI film and animation direction, finished-video review, and 3D low-poly and rigging** into reusable agent workflows.
 
 ![Frame from *The Ship That Carries a City*: a colossal whale carrying a lit town past a lighthouse](assets/film-pilot-hero.jpg)
 
@@ -17,10 +17,10 @@ Most AI visuals go wrong before the prompt is written: nobody decided **what the
 Carl Design works on that layer:
 
 1. **Design decisions before generation prompts**: Replace vague adjectives like "cinematic" or "premium" with concrete visual hierarchy, color roles, camera intent, and observable acting beats.
-2. **One standard across stills and moving images**: `color-logic` handles focal point, color allocation, and structure-safe edits for posters, brands, and products; `ai-film-director` handles concept, reference assets, continuity, sound design, final video prompts, and review for films and commercials.
+2. **One standard across stills and moving images**: `color-logic` handles focal point, color allocation, and structure-safe edits for posters, brands, and products. Moving images go to four directing skills, each covering one job: `ai-film-director` builds the full directing plan, `cinematic-realism` focuses on believable characters, performance, and cinematic language, `animation-director` focuses on hand-drawn, stop-motion, and experimental animation, and `film-review` reviews finished videos. Each one works on its own. 3D assets go to `hyper3d-asset-workflow`, which handles low-poly, rigging, motion import, and export checks.
 3. **Grounded in real production cases**: Every skill distills proven workflows, visual comparisons, and review checklists from real projects. Each new project is logged end to end in [`cases/`](cases/README.md), so the next similar problem starts from what actually worked.
 
-> How it relates to `carl-content-skills`: `carl-content-skills` handles topics, articles, scripts, editing, and publishing. **Carl Design focuses strictly on visual design and filmmaking**: color, posters, art direction, directing plans, and visual QA.
+> How it relates to `carl-content-skills`: `carl-content-skills` handles topics, articles, scripts, editing, and publishing. **Carl Design focuses strictly on visual design and filmmaking**: color, posters, art direction, film and animation directing plans, finished-video review, and 3D assets.
 
 ## Quick Start
 
@@ -38,6 +38,24 @@ Drop in an image, a brief, or a story idea. If you're not sure which skill fits,
 /color-logic Here is my draft event poster. I want viewers to notice the center soundwave first. Diagnose the color hierarchy and give me a structure-preserving English edit prompt.
 ```
 
+```text
+/cinematic-realism Two people fight over a key in a cramped repair shop. Work out their blocking, acting beats, and shots.
+```
+
+```text
+/animation-director Design a hand-drawn action beat: a paper figure gets blown away by the wind and grabs a streetlight. Give me the key poses, deformation, and camera.
+```
+
+```text
+/film-review Review this 30-second cut. Assess the acting and space, and tell me what to keep, fix locally, or regenerate.
+```
+
+```text
+/hyper3d-asset-workflow Turn this original character design into a low-poly game character: keep the costume details, rig it, and make it ready for imported motion. Check the reference images first, then recommend low-poly settings and a rigging plan. Confirm the cost with me before any paid submission.
+```
+
+Skills chain within one project: a directing skill sets the plan → `color-logic` tunes keyframe color → `film-review` signs off on the generated cut.
+
 Install a single skill:
 
 ```bash
@@ -48,23 +66,73 @@ npx skills add LearnPrompt/carl-design -g --skill color-logic -a claude-code -a 
 
 | Skill | Best For | Core Deliverables |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | Not sure which skill to use, or a project that spans color and film | Routes to the two skills below; hands topics, scripts, editing, and publishing back to `carl-content-skills` |
+| [`carl-design`](skills/carl-design/SKILL.md) | Not sure which skill to use, or a project that chains several skills | Routes to the six skills below; hands topics, scripts, editing, and publishing back to `carl-content-skills` |
 | [`color-logic`](skills/color-logic/SKILL.md) | Color analysis, creation, and structure-preserving recoloring for posters, brands, products, and video keyframes | Focal-point diagnosis, color role allocation with HEX targets, generation prompt or locked-structure English edit prompt |
-| [`ai-film-director`](skills/ai-film-director/SKILL.md) | AI films, narrative shorts, commercials, documentaries, experimental video, animation, action, and worldbuilding | Core concept, visual research translation, minimal reference-asset plan, timed storyboard, sound direction, final video prompt, and review checklist |
+| [`ai-film-director`](skills/ai-film-director/SKILL.md) | General directing: full plans from an idea, script, or references for films, commercials, documentaries, animation, and worldbuilding | Core concept, visual research translation, minimal reference-asset plan, timed storyboard, sound direction, final video prompt, and review checklist |
+| [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | Cinematic realism: narrative, commercial, fashion, and experimental films built on believable characters, physical worlds, and film language | A screen event worth shooting, director-method research turned into original choices, character and identity assets, performance, blocking, light and color, editing, sound, video prompt |
+| [`animation-director`](skills/animation-director/SKILL.md) | Animation directing: hand-drawn, stop-motion, and experimental shorts, ads, and music videos | Animation rule card (shape, art, timing, motion), key poses and deformation, camera and transitions, sound-picture design, storyboard and generation plan |
+| [`film-review`](skills/film-review/SKILL.md) | Finished-video review: generated clips, timeline cuts, or uploaded films | Timecoded highlights and issues, severity levels, keep / local fix / regenerate recommendations, reusable lessons |
+| [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D assets: turn reference images or existing models into project-ready low-poly, rigged characters with Hyper3D | Reference-image checks, polycount and topology by use case, skeleton plan and natural-language bone editing, custom FBX motion, export checklist |
 
 ## Sample Outputs
 
-### 1. `ai-film-director`: *The Ship That Carries a City* (frames from a 45s single-generation video)
+Every animation below is a few seconds clipped from an actually generated film. All films were generated with the HappyWan video model. Each group says which skill was used and what it did.
 
-Using a five-step scale progression (teacup & pilot station → breaching whale → close-up eye → wide town-on-back silhouette → timber workshop on its back), the directing plan unifies original creature anatomy, load-bearing structures, and daily human life (temporary still-frame preview from the 45s test render):
+### 1. Directing skills: review the storyboard before generating
 
-| Whale Breaching (Pilot with Lantern) | Whale's Eye in the Rain | Lived-In Timber Town & Construction on Its Back |
+Inside the Jimeng (Dreamina) canvas, a directing skill first reads the reference images and the storyboard prompt, flags camera, physics, and continuity problems, and only then does the shot get generated.
+
+| `ai-film-director`: track-cycling race | Two hard flaws caught before generation |
+| :---: | :---: |
+| <img src="assets/director/director-track-cycling.gif" alt="Track-cycling race clip" width="400" /> | <img src="assets/director/director-review-cycling.jpg" alt="ai-film-director flags too many setups in 30 seconds and a reverse bike-mounted camera blocked by a disc wheel" width="400" /> |
+| The revised film: a slow tactical standoff first, then the camera drops to pedals and wheels once they sprint | 11 setups and 9+ hard cuts crammed into 30 seconds; track bikes use a disc rear wheel, which blocks the reverse bike-mounted camera |
+
+| `cinematic-realism`: small-town open-air cinema, walking behind the screen | Realism notes before generation |
+| :---: | :---: |
+| <img src="assets/director/cinematic-open-air-cinema.gif" alt="A couple walks around to the back of an open-air cinema screen" width="400" /> | <img src="assets/director/cinematic-review-screen.jpg" alt="cinematic-realism suggests using the screen frame as a wipe and keeping projected light changes subtle" width="400" /> |
+| The camera moves from the front of the screen to the back, where the couple sits down to watch the mirrored film | A 13-second continuous follow tends to become a dissolve or jump cut, so the camera skims the screen's metal frame instead; light through the sheet should barely flicker, so faces don't strobe |
+
+| `animation-director`: a latecomer looking for a seat | A continuity gap fixed before generation |
+| :---: | :---: |
+| <img src="assets/director/animation-late-symphony.gif" alt="A retro-cartoon latecomer squeezes along a concert-hall aisle" width="400" /> | <img src="assets/director/animation-review-seat.jpg" alt="animation-director notes that an empty seat's flip-up cushion is never set up" width="400" /> |
+| Retro cartoon with a stop-motion feel: flip-up seats, a crowded aisle, a runaway top hat | The flip-up state of one empty seat was never established; one added line fixed it before submitting |
+
+More genres directed in the same canvas:
+
+| `animation-director`: Muay Thai animation | Mecha fight | Beijing underground rock, 2001 |
 | :---: | :---: | :---: |
-| ![Whale breaching](assets/film-pilot-emerge.jpg) | ![Whale eye close-up](assets/film-pilot-eye.jpg) | ![Timber town on back](assets/film-pilot-town.jpg) |
+| <img src="assets/director/animation-muay-thai.gif" alt="Hand-drawn Muay Thai animation" width="260" /> | <img src="assets/director/director-mecha.gif" alt="Two mechs fighting in a glass skybridge" width="260" /> | <img src="assets/director/director-punk.gif" alt="Close-up of an underground rock drummer" width="260" /> |
 
-*Note: Still frames show composition, lighting, and scale progression; full camera motion, dialogue, and audio-visual sync are verified on the source video.*
+### 2. Where `ai-film-director` comes from: ten 45-second test films
 
-### 2. `color-logic`: `SIGNAL` Poster Diagnosis & Targeted Recolor
+`ai-film-director` distills its directing lessons from these ten films, which span quiet drama, worldbuilding, fights, commercials, retro cartoons, and hand-drawn animation. Each prompt spells out how events unfold step by step, and each reference image has one job: who, where, or how the object is built.
+
+| *The Ship That Carries a City* (5 reference images) | An old man's micro-expression (only acting direction given) | Two buses, one briefcase |
+| :---: | :---: | :---: |
+| <img src="assets/film/film-ship-emerge.gif" alt="A whale carrying a lit town breaches the surface" width="260" /> | <img src="assets/film/film-old-couple.gif" alt="An old man's smile slowly fades" width="260" /> | <img src="assets/film/film-bus-fight.gif" alt="A struggle over a briefcase inside a double-decker bus" width="260" /> |
+
+| An ad for a CD player that doesn't exist (4 product states) | Retro theatrical cartoon: moving a piano | Hand-drawn *Someone Upstairs* (a cross-section sets the space) |
+| :---: | :---: | :---: |
+| <img src="assets/film/film-cd-player.gif" alt="Exploded view of a retro portable CD player" width="260" /> | <img src="assets/film/film-piano.gif" alt="A cartoon mover's horrified face" width="260" /> | <img src="assets/film/film-upstairs.gif" alt="Four apartments in a building cross-section make noise together" width="260" /> |
+
+*Note: These films predate the directing skills in section 1. `ai-film-director` was distilled from them, so they were not generated with the current version of the skill.*
+
+### 3. `hyper3d-asset-workflow`: low-poly and rigging for AI-generated 3D
+
+Bring AI-generated 3D models down to a polycount a real project can use, rig them, retarget your own motion, and verify every export in local 3D software.
+
+| Natural-language bone chains for three coat flaps | External FBX motion on a character | Custom skeleton for a six-legged creature |
+| :---: | :---: | :---: |
+| <img src="assets/hyper3d/hyper3d-coat-rig.gif" alt="A long-coat character's flaps swing with their bones" width="260" /> | <img src="assets/hyper3d/hyper3d-custom-fbx.gif" alt="Uploaded FBX skeleton motion on the left, retargeted character on the right" width="260" /> | <img src="assets/hyper3d/hyper3d-hexapod-rig.gif" alt="Generating a skeleton for a hexapod from a text description" width="260" /> |
+
+| Character high vs. low poly (same camera and lights) | Sports car high vs. low poly |
+| :---: | :---: |
+| <img src="assets/hyper3d/hyper3d-person-high-low.jpg" alt="Character high/low PBR comparison" width="400" /> | <img src="assets/hyper3d/hyper3d-car-high-low.jpg" alt="Car high/low PBR comparison" width="400" /> |
+| 164,904 triangles → 9,042 equivalent, about 94.5% fewer | 48,564 native OBJ faces → 3,234, about 93.3% fewer |
+
+*Note: All face counts were measured on the exported files. The rig has 61 joints, 30 of them in the fingers; the retargeted custom motion exported as one complete clip of about 10.73 seconds. This skill has verified the exported files and one web upload-retarget-export run of a custom FBX; fully automated end-to-end generation is not yet verified. See the [verification notes](skills/hyper3d-asset-workflow/核查结果.md) (Chinese).*
+
+### 4. `color-logic`: `SIGNAL` Poster Diagnosis & Targeted Recolor
 
 Goal: make the center soundwave the first thing viewers see. The diagnosis keeps the ink-blue and paper-white base and adds a single vermilion-orange accent on the soundwave instead of repainting the whole poster:
 
@@ -81,12 +149,16 @@ carl-design/
 ├── README.md                    # Chinese overview
 ├── README.en.md                 # English overview (this file)
 ├── README.ja.md                 # Japanese overview
-├── assets/                      # README preview frames and before/after visuals
+├── assets/                      # README sample images, film clips, and 3D test captures
 ├── cases/                       # Real project logs, one file per project, appended by stage
 └── skills/
     ├── carl-design/             # Router entry
     ├── color-logic/             # Color diagnosis & recoloring skill
-    └── ai-film-director/        # AI film directing skill & reference playbooks
+    ├── ai-film-director/        # General directing & reference playbooks
+    ├── cinematic-realism/       # Cinematic realism
+    ├── animation-director/      # Animation directing
+    ├── film-review/             # Finished-video review
+    └── hyper3d-asset-workflow/  # 3D low-poly and rigging
 ```
 
 ## Roadmap

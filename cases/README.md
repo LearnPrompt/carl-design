@@ -5,6 +5,8 @@
 | 案例 | 用到的 Skill | 已录入阶段 |
 | --- | --- | --- |
 | [Color Logic 首条视频：同一张图加一种颜色，第一眼就变了](color-logic-video-01.md) | `color-logic` | 视觉素材与配色决策 |
+| [导演 Skill 实测：HappyWan 45 秒成片与生成前审分镜](film-director-happywan-01.md) | `ai-film-director`、`cinematic-realism`、`animation-director` | 两轮实测与审查结果 |
+| [Hyper3D 低模与骨骼绑定离线核查](../skills/hyper3d-asset-workflow/核查结果.md) | `hyper3d-asset-workflow` | 文件实测与自定义动作验证 |
 
 ## 新建一条案例
 

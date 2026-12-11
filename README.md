@@ -6,7 +6,7 @@
 npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 ```
 
-面向视觉与影像创作者的 AI 设计与导演 Skill 合集：把真实项目里验证过的**配色判断、海报改稿、AI 电影导演编排、资产约束与成片验收**做成拿来就能用的工作流。
+面向视觉与影像创作者的 AI 设计、导演与 3D 资产 Skill 合集：把真实项目里验证过的**配色判断、海报改稿、AI 电影与动画导演编排、成片验收和 3D 低模与骨骼绑定**做成拿来就能用的工作流。
 
 ![《背着一座城的船》成片抽帧：背着整座灯火小镇的巨鲸游过灯塔](assets/film-pilot-hero.jpg)
 
@@ -17,10 +17,10 @@ npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 Carl Design 管的就是这一层：
 
 1. **先做设计判断，再出生成指令**：不堆“高级感”“电影感”这类空话，先把视觉主次、色彩分工、机位意图和表演过程写实。
-2. **静图与影像同一套标准**：海报、品牌、产品视觉交给 `color-logic` 管焦点和配色；短片、广告、动画与异世界影像交给 `ai-film-director` 管创意、资产、分镜、声音和成片验收。
+2. **静图与影像同一套标准**：海报、品牌、产品视觉交给 `color-logic` 管焦点和配色；影像交给四个导演 Skill，各管一段：`ai-film-director` 出完整导演方案，`cinematic-realism` 专攻可信人物、表演和电影视听语言，`animation-director` 专攻手绘、定格和实验动画，`film-review` 专门审已经做出来的成片。四个都能单独使用。3D 资产交给 `hyper3d-asset-workflow`，负责低模、骨骼绑定、动作导入和导出验收。
 3. **从真实案例持续沉淀**：每个 Skill 都来自真实项目复盘，保留已验证的做法、对照样张与复核点；每条新项目的全过程记进 [`cases/`](cases/README.md)，下次遇到相似问题直接查。
 
-> 与 `carl-content-skills` 的分工：`carl-content-skills` 负责选题、写稿、口播脚本、剪辑与发布；**Carl Design 专注视觉与影像本身**：配色、海报、艺术指导、电影导演方案与画面质量验收。
+> 与 `carl-content-skills` 的分工：`carl-content-skills` 负责选题、写稿、口播脚本、剪辑与发布；**Carl Design 专注视觉与影像本身**：配色、海报、艺术指导、电影与动画导演方案、成片审查、3D 资产。
 
 ## 怎么用
 
@@ -38,6 +38,24 @@ Carl Design 管的就是这一层：
 /color-logic 这是我的活动海报初稿，希望观众第一眼先看到中间的声波图形，帮我诊断配色并给一条保结构的英文改图指令。
 ```
 
+```text
+/cinematic-realism 两个人在狭窄的修车铺里争一把钥匙，帮我梳理两人的空间调度、表演节拍和镜头。
+```
+
+```text
+/animation-director 设计一段手绘动画动作：纸片小人被风吹走又抓住路灯，给我动作节拍、形变和镜头。
+```
+
+```text
+/film-review 帮我看这条 30 秒成片，评价表演和空间，指出该留用、局部修还是重做。
+```
+
+```text
+/hyper3d-asset-workflow 把这张原创人物设计图做成游戏用的低模角色，保留服装细节、绑好骨骼、能导入后续动作。先检查参考图，再推荐低模参数和绑定方案，付费提交前先跟我确认费用。
+```
+
+一个项目可以串起来用：导演 Skill 定方案 → `color-logic` 调关键帧色彩 → 生成后用 `film-review` 验收成片。
+
 只装单个 Skill：
 
 ```bash
@@ -48,23 +66,73 @@ npx skills add LearnPrompt/carl-design -g --skill color-logic -a claude-code -a 
 
 | Skill | 适用场景 | 核心交付 |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | 不确定该用哪个 Skill，或一个项目同时涉及配色和影像 | 按素材和目标分流到下面两个 Skill；选题、口播、剪辑、发布交回 `carl-content-skills` |
+| [`carl-design`](skills/carl-design/SKILL.md) | 不确定该用哪个 Skill，或一个项目要串起好几个 Skill | 按素材和目标分流到下面六个 Skill；选题、口播、剪辑、发布交回 `carl-content-skills` |
 | [`color-logic`](skills/color-logic/SKILL.md) | 海报、品牌视觉、产品图、视频关键帧的配色分析、新建与保结构改色 | 视觉焦点诊断、颜色分工与色值参考、生图 Prompt 或锁定主体／文字／构图的英文编辑指令 |
-| [`ai-film-director`](skills/ai-film-director/SKILL.md) | AI 电影、剧情短片、商业广告、纪录片、实验影像、动画、动作戏、异世界创作 | 创意核心、视觉研究转译、最小充分参考资产表、带时间轴的导演分镜、声音设计、最终视频 Prompt 与成片验收 |
+| [`ai-film-director`](skills/ai-film-director/SKILL.md) | 综合导演：从创意、剧本或参考发展完整方案，电影、广告、纪录片、动画、异世界都能做 | 创意核心、视觉研究转译、最小充分参考资产表、带时间轴的导演分镜、声音设计、最终视频 Prompt 与成片验收 |
+| [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | 电影写实：以可信人物、物质关系和电影语言为核心的剧情、商业、时装与实验影像 | 值得拍的银幕事件、导演方法研究与原创转译、角色与身份资产、表演、调度、色光、剪辑与声音设计、视频 Prompt |
+| [`animation-director`](skills/animation-director/SKILL.md) | 动画导演：二维手绘、定格与实验动画的短片、广告和音乐影像 | 动画规则卡（形状、美术、时间与运动）、关键姿势与形变、镜头与转场、声画关系、分镜与生成方案 |
+| [`film-review`](skills/film-review/SKILL.md) | 成片审查：已生成的视频、时间轴成片或上传影片的看片与验收 | 带时间码的亮点与问题、严重程度分级、保留／局部调整／重新生成建议、可复用经验 |
+| [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D 资产：用 Hyper3D 把参考图或已有模型做成能进项目的低模、绑骨角色 | 参考图检查、按用途选的面数与拓扑、骨架方案与自然语言骨骼编辑、自定义 FBX 动作接入、导出验收清单 |
 
 ## 实测效果一览
 
-### 1. `ai-film-director`：海洋异世界《背着一座城的船》（45 秒直出成片抽帧）
+下面的动图都截自实际生成的成片，每段几秒。成片用 HappyWan 视频模型生成，后面每组都写明了用到哪个 Skill、它具体做了什么。
 
-通过「茶杯与引航站 → 巨鲸破水 → 巨鲸之眼 → 背城全景 → 背上木构工坊」五级尺度递进，把原创生物、承重建筑与人物日常统一到同一套物质逻辑里（以下为 45 秒实测成片的临时静帧预览）：
+### 1. 导演 Skill：生成前先审分镜
 
-| 巨鲸破水而出（人物提灯对视） | 巨鲸之眼雨夜特写 | 巨鲸背上的木构城镇与日常施工 |
+在即梦画布里，先让导演 Skill 读一遍参考图和分镜提示语，挑出机位、物理和连续性上的问题，改好以后再生成。
+
+| `ai-film-director`：场地自行车竞速 | 生成前拦下的两处硬伤 |
+| :---: | :---: |
+| <img src="assets/director/director-track-cycling.gif" alt="场地自行车竞速成片片段" width="400" /> | <img src="assets/director/director-review-cycling.jpg" alt="ai-film-director 指出 30 秒内机位过多、封闭后轮挡住反向车载机位" width="400" /> |
+| 改完后的成片：前半段放慢拍两人对峙，发力后镜头压低到脚踏和车轮 | 30 秒塞了 11 个机位、9 次以上硬切；场地车是封闭后轮，反向车载机位会被挡住视线 |
+
+| `cinematic-realism`：县城露天电影，绕到银幕背面 | 生成前的写实提醒 |
+| :---: | :---: |
+| <img src="assets/director/cinematic-open-air-cinema.gif" alt="一对夫妻绕到露天电影银幕背面坐下" width="400" /> | <img src="assets/director/cinematic-review-screen.jpg" alt="cinematic-realism 建议用银幕支架遮挡完成绕行，并压低透射光的明暗变化" width="400" /> |
+| 摄影机从银幕正面绕到背面，夫妻坐下看左右颠倒的电影 | 13 秒连续跟拍容易被模型做成溶解或跳切，改为贴着银幕支架绕过去；白布透射光的明暗变化要弱，避免人脸忽明忽暗 |
+
+| `animation-director`：迟到的观众找座位 | 生成前补上的连续性漏洞 |
+| :---: | :---: |
+| <img src="assets/director/animation-late-symphony.gif" alt="复古卡通风格的迟到观众在音乐厅过道找座位" width="400" /> | <img src="assets/director/animation-review-seat.jpg" alt="animation-director 指出空座椅垫翻合没有交代" width="400" /> |
+| 复古卡通加定格质感：翻折的椅垫、拥挤的过道、乱飞的礼帽 | 一个空座位的椅垫什么时候翻起来没有交代，补上一句后再提交生成 |
+
+同一画布里还用导演 Skill 编排了另外几种题材：
+
+| `animation-director`：泰拳动画 | 机甲对战 | 2001 年北京地下摇滚 |
 | :---: | :---: | :---: |
-| ![破水而出](assets/film-pilot-emerge.jpg) | ![巨鲸之眼](assets/film-pilot-eye.jpg) | ![背上城镇施工](assets/film-pilot-town.jpg) |
+| <img src="assets/director/animation-muay-thai.gif" alt="手绘风格泰拳动画" width="260" /> | <img src="assets/director/director-mecha.gif" alt="两台机甲在玻璃连廊里对战" width="260" /> | <img src="assets/director/director-punk.gif" alt="地下摇滚乐队鼓手特写" width="260" /> |
 
-*说明：静帧用于直观展示构图、光影质感与世界观尺度；完整动态运镜、对白与音画同步以原片回放为准。*
+### 2. `ai-film-director` 的经验来源：10 条 45 秒实测片
 
-### 2. `color-logic`：`SIGNAL` 海报配色诊断与局部改色
+`ai-film-director` 的导演经验来自这 10 条实测片，题材包括文戏、异世界、武戏、广告、复古卡通和手绘动画。每条片子在提示语里写清事件怎么一步步发生，再给每张参考图分好工，比如哪张定人物、哪张定场景、哪张定结构。
+
+| 海洋异世界《背着一座城的船》（5 张参考图） | 老夫妻的微表情（只给了表演方向） | 两辆巴士抢一个包 |
+| :---: | :---: | :---: |
+| <img src="assets/film/film-ship-emerge.gif" alt="巨鲸背着灯火小镇破水而出" width="260" /> | <img src="assets/film/film-old-couple.gif" alt="老先生笑容慢慢收住" width="260" /> | <img src="assets/film/film-bus-fight.gif" alt="双层巴士车厢里争夺文件包" width="260" /> |
+
+| 不存在的 CD 机广告（4 种状态的产品图） | 复古剧场卡通：搬钢琴 | 手绘动画《楼上有人》（剖面图定空间） |
+| :---: | :---: | :---: |
+| <img src="assets/film/film-cd-player.gif" alt="复古便携 CD 机爆炸拆解" width="260" /> | <img src="assets/film/film-piano.gif" alt="卡通搬运工惊恐表情" width="260" /> | <img src="assets/film/film-upstairs.gif" alt="居民楼剖面里四户人家同时发出声音" width="260" /> |
+
+*说明：这组成片早于第 1 部分的四个导演 Skill。`ai-film-director` 是从这批片子里总结出来的，这些片子不是用现在这一版 Skill 生成的。*
+
+### 3. `hyper3d-asset-workflow`：AI 3D 模型的低模与骨骼绑定
+
+把 AI 生成的 3D 模型降到实际项目能用的面数，绑上骨骼，接入自己的动作，再导出到本地 3D 软件逐项检查。
+
+| 自然语言给三片衣摆加独立骨链 | 外部 FBX 动作套用到角色 | 六足生物的自定义骨架 |
+| :---: | :---: | :---: |
+| <img src="assets/hyper3d/hyper3d-coat-rig.gif" alt="长外套角色衣摆随骨骼摆动" width="260" /> | <img src="assets/hyper3d/hyper3d-custom-fbx.gif" alt="左为上传的 FBX 骨架动作，右为套用后的角色" width="260" /> | <img src="assets/hyper3d/hyper3d-hexapod-rig.gif" alt="用自然语言为六足生物生成骨架" width="260" /> |
+
+| 人物高模与低模（同机位、同灯光） | 跑车高模与低模 |
+| :---: | :---: |
+| <img src="assets/hyper3d/hyper3d-person-high-low.jpg" alt="人物高低模 PBR 对照" width="400" /> | <img src="assets/hyper3d/hyper3d-car-high-low.jpg" alt="跑车高低模 PBR 对照" width="400" /> |
+| 164,904 个三角面 → 折算 9,042 个，减少约 94.5% | OBJ 原生面 48,564 → 3,234，减少约 93.3% |
+
+*说明：面数都是导出文件后在本地实测的。骨骼绑定实测 61 个关节，其中手指 30 个；自定义动作套用后导出了一条约 10.73 秒的完整动作。这个 Skill 核对过导出文件，也跑通了一次网页端的自定义 FBX 上传和导出；从生成到交付的全自动流程还没验证，详见 [核查结果](skills/hyper3d-asset-workflow/核查结果.md)。*
+
+### 4. `color-logic`：`SIGNAL` 海报配色诊断与局部改色
 
 目标：让观众第一眼先看到画面中央的声波。诊断后保留原有墨蓝与纸白基调，只给声波加一处朱橙色强调，避免大面积换色破坏海报结构：
 
@@ -81,12 +149,16 @@ carl-design/
 ├── README.md                    # 中文总览（本文件）
 ├── README.en.md                 # English overview
 ├── README.ja.md                 # 日本語概要
-├── assets/                      # README 展示用样张与成片抽帧
+├── assets/                      # README 展示用样张、成片动图与 3D 实测图
 ├── cases/                       # 真实项目案例，一个项目一份，按阶段追加
 └── skills/
     ├── carl-design/             # 统一入口路由
     ├── color-logic/             # 色彩实验室
-    └── ai-film-director/        # AI 电影导演 Skill 与参考方法卡
+    ├── ai-film-director/        # 综合导演与参考方法卡
+    ├── cinematic-realism/       # 电影写实
+    ├── animation-director/      # 动画导演
+    ├── film-review/             # 成片审查
+    └── hyper3d-asset-workflow/  # 3D 低模与骨骼绑定
 ```
 
 ## 后续路线

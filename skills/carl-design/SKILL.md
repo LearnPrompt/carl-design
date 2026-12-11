@@ -1,6 +1,6 @@
 ---
 name: carl-design
-description: Carl Design 的统一入口。按手里的素材和要交的东西，把配色、海报、品牌视觉交给 color-logic，把短片、广告、动画、异世界影像的导演编排与成片验收交给 ai-film-director；选题、口播、剪辑、发布交回 carl-content-skills。
+description: Carl Design 的统一入口。按手里的素材和要交的东西分流：完整导演方案交给 ai-film-director，可信人物、表演、物质世界与电影视听语言交给 cinematic-realism，手绘、定格、实验动画交给 animation-director，已有成片审查验收交给 film-review，配色、海报、品牌视觉与关键帧改色交给 color-logic，3D 模型的低模、骨骼绑定、动作导入与导出验收交给 hyper3d-asset-workflow；选题、口播、剪辑、发布交回 carl-content-skills。
 disable-model-invocation: true
 ---
 
@@ -10,16 +10,19 @@ disable-model-invocation: true
 
 | 用户此刻要的结果 | 交给 |
 |---|---|
-| 看一张图的配色、找第一眼焦点、给海报或关键帧改色 | `color-logic` |
-| 从 Brief 做海报、品牌、产品配色或出生图 Prompt | `color-logic` |
-| 短片、广告、纪录片、音乐影像、动画、动作戏或异世界的创意与导演方案 | `ai-film-director` |
-| 角色、场景、产品参考资产规划，分镜、声音设计、最终视频 Prompt | `ai-film-director` |
-| 已生成的成片要审查、定留用或重做 | `ai-film-director` |
+| 从创意、剧本或参考发展完整导演方案，电影、广告、动画都可以；综合项目或不确定偏哪类 | `ai-film-director` |
+| 可信人物、表演、物质世界与电影视听语言：选角、调度、镜头、色光、剪辑、声音 | `cinematic-realism` |
+| 手绘、定格、实验动画的材料、姿态、运动与节奏 | `animation-director` |
+| 已有成片要审查、看片验收、定留用或重做 | `film-review` |
+| 配色、海报、品牌视觉、产品图，或给关键帧改色 | `color-logic` |
+| 把参考图或已有模型做成可用的 3D 资产：低模、骨骼绑定、自定义动作、PBR 材质与导出验收 | `hyper3d-asset-workflow` |
 | 选题、写稿、口播脚本、剪辑、封面标题、发布与复盘 | 交回 `carl-content-skills` 的 `carl-content` 路由 |
 
+- 交给导演类 Skill 时带上已确认的概念、角色、资产、时长、模型选择和当前所处阶段，从那一步接着做，不重做已定的部分。
 - 交给 `color-logic` 时带上目标（第一眼要看到什么、用在哪）、参考图和必须保留的元素（文字、主体、构图、品牌色）。
-- 交给 `ai-film-director` 时带上已确认的概念、角色、资产和当前所处阶段，从那一步接着做，不重做已定的部分。
-- 一个项目同时涉及两边时，按交付顺序串起来：例如短片的关键帧先由 `ai-film-director` 定镜头，再由 `color-logic` 调色彩主次。
+- 交给 `hyper3d-asset-workflow` 时带上用途（静态展示、游戏道具、动画角色等）、目标软件、参考图或已有模型、要交的格式和必测动作；付费提交仍按它的规则先确认费用。
+- 交给 `film-review` 时带上要审的视频或版本、审查范围，有导演意图就一起给；审查只出意见，不自动重做。
+- 一个项目涉及多个 Skill 时，按交付顺序串起来：例如导演 Skill 定方案和镜头 → `color-logic` 调关键帧色彩主次 → 生成后由 `film-review` 验收成片，再按它的处置建议回到对应 Skill 局部修改。
 - 目标 Skill 不在当前会话的可用 Skill 列表里时，直说缺哪个入口并交出可执行的交接信息，不说已经交给它。
-- 路由不改变目标 Skill 的限制。本仓库的 Skill 只出判断、方案和指令，不自带出图或出片能力；没有实际生成或回图时，不说已经改好或通过验收。
+- 路由不改变目标 Skill 的限制和授权。方案请求不等于授权实际生成、重试或发布；没有实际生成或回图时，不说已经改好或通过验收。
 - 做完一条值得留的项目，在 carl-design 仓库的 `cases/` 目录按同名模板追加案例记录：同一个项目只用一份文件，按阶段往下写。
