@@ -6,7 +6,7 @@
 npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 ```
 
-ビジュアル・映像クリエイター向けの AI デザイン・監督・3D アセット Skill 集です。実制作で検証された**配色判断、ポスター修正、AI 映画とアニメの監督設計、完成映像の検収、3D のローポリ化とリギング**を、そのまま使えるワークフローとしてまとめています。
+ビジュアル・映像クリエイター向けの AI デザイン・監督・音声・3D アセット Skill 集です。実制作で検証された**配色判断、ポスター修正、AI 映画とアニメの監督設計、完成映像の検収、動画の再アフレコと演技音声、3D のローポリ化とリギング**を、そのまま使えるワークフローとしてまとめています。
 
 ![『街を背負う船』のフレーム：灯台の沖を、灯りのともる街を背負って進む巨大なクジラ](assets/film-pilot-hero.jpg)
 
@@ -17,10 +17,10 @@ AI によるビジュアル生成が破綻する原因の多くは、プロン�
 Carl Design はその設計層を担います：
 
 1. **生成前に設計判断を固める**：「高級感」「映画的」といった抽象語を並べる代わりに、視線誘導、色の役割分担、カメラ意図、観察できる演技の流れを具体化します。
-2. **静止画と映像を一貫した基準で扱う**：ポスター・ブランド・商品の配色と焦点設計は `color-logic` が担当します。映像は 4 つの監督 Skill で分担します：`ai-film-director` は監督プラン全体、`cinematic-realism` は信じられる人物・演技・映画的な視聴覚言語、`animation-director` は手描き・ストップモーション・実験アニメ、`film-review` は完成映像の審査です。どれも単独で使えます。3D アセットは `hyper3d-asset-workflow` が担当し、ローポリ化、リギング、モーション取り込み、書き出し検収を行います。
+2. **静止画・映像・音声・3D を一貫した基準で扱う**：ポスター・ブランド・商品の配色と焦点設計は `color-logic` が担当します。映像は 4 つの監督 Skill で分担します：`ai-film-director` は監督プラン全体、`cinematic-realism` は信じられる人物・演技・映画的な視聴覚言語、`animation-director` は手描き・ストップモーション・実験アニメ、`film-review` は完成映像の審査で、どれも単独で使えます。音声は 2 つの Skill で分担します：`video-redub` はフレーム抽出から Seed Audio 1.5 の 4 層再アフレコ設計と 3 トラック分離までを担当し、`voice-acting` は Seed TTS 3.0 公式の 86 制御タグで感情曲線と非言語表現を組み込みます。3D アセットは `hyper3d-asset-workflow` が担当し、ローポリ化、リギング、モーション取り込み、書き出し検収を行います。
 3. **実案件の検証から継続的に磨く**：実際の制作事例で確かめた手順、比較サンプル、確認ポイントを Skill 化しています。新しいプロジェクトは企画から完成まで [`cases/`](cases/README.md) に記録し、次に似た課題が出たときに参照できます。
 
-> `carl-content-skills` との役割分担：`carl-content-skills` は企画選定・記事執筆・動画台本・編集・公開を担当し、**Carl Design はビジュアルと映像そのもの**（配色、ポスター、アートディレクション、映画・アニメの監督設計、完成映像の審査、3D アセット）に専念します。
+> `carl-content-skills` との役割分担：`carl-content-skills` は企画選定・記事執筆・動画台本・編集・公開を担当し、**Carl Design はビジュアル・映像・音声設計そのもの**（配色、ポスター、アートディレクション、映画・アニメの監督設計、完成映像の審査、動画の再アフレコと演技音声、3D アセット）に専念します。
 
 ## 使い方
 
@@ -54,33 +54,58 @@ Carl Design はその設計層を担います：
 /hyper3d-asset-workflow このオリジナルキャラクターのデザイン画を、ゲーム用のローポリキャラクターにしたい。衣装のディテールを残し、ボーンを入れて、あとからモーションを取り込めるようにして。まず参照画像を確認し、ローポリ設定とリギング案を提案して。有料の送信前には必ず費用を確認して。
 ```
 
-1 つの案件で組み合わせることもできます：監督 Skill でプランを決める → `color-logic` でキーフレームの色を調整 → 生成後に `film-review` で検収。
+```text
+/video-redub この 10 秒のコラージュ風コーヒー広告 /path/to/coffee.mp4 は BGM だけで効果音とナレーションがありません。先にフレームを抽出して、Seed Audio 1.5 にそのまま貼れる 3 トラック再アフレコ用プロンプトを作って。
+```
+
+```text
+/voice-acting このセリフを感情の切り替わりと非言語タグ入りの Seed TTS 3.0 用台本に整えて、検証スクリプトも通して：「おいしい……小声で言うと、実は私のナレーションも演技も AI なんです。」
+```
+
+1 つの案件で組み合わせることもできます：監督 Skill でプランを決める → `color-logic` でキーフレームの色を調整 → 生成後に `film-review` で検収 → 音の仕上げや音声駆動の微表情演出に `video-redub` / `voice-acting` をつなぐ。
 
 個別にインストールする場合：
 
 ```bash
-npx skills add LearnPrompt/carl-design -g --skill color-logic -a claude-code -a codex -y
+npx skills add LearnPrompt/carl-design -g --skill video-redub -a claude-code -a codex -y
+npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a codex -y
 ```
 
 ## 収録 Skill
 
 | Skill | 主な用途 | 主な成果物 |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | どの Skill を使うか迷うとき、複数の Skill をつなぐ案件 | 下の 6 つの Skill へ振り分け。企画・台本・編集・公開は `carl-content-skills` へ戻す |
+| [`carl-design`](skills/carl-design/SKILL.md) | どの Skill を使うか迷うとき、複数の Skill をつなぐ案件 | 下の 8 つの Skill へ振り分け。企画・台本・編集・公開は `carl-content-skills` へ戻す |
 | [`color-logic`](skills/color-logic/SKILL.md) | ポスター、ブランド、商品画像、動画キーフレームの配色分析・新規設計・構造維持リカラー | 視線焦点の診断、色役割と HEX 目標値、生成プロンプトまたは文字・構図を固定した英語編集プロンプト |
 | [`ai-film-director`](skills/ai-film-director/SKILL.md) | 総合監督：アイデア・脚本・参考資料から監督プラン全体を組む。映画、CM、ドキュメンタリー、アニメ、異世界制作 | 企画の核、リサーチ翻訳、必要最小限の参照アセット計画、時間軸つき絵コンテ、音響設計、最終動画プロンプト、検収チェック |
 | [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | 映画リアリズム：信じられる人物・物質関係・映画言語を軸にしたドラマ、CM、ファッション、実験映像 | 撮る価値のあるスクリーン上の出来事、監督手法の研究とオリジナルへの翻訳、人物と身元アセット、演技、ブロッキング、光と色、編集、音響、動画プロンプト |
 | [`animation-director`](skills/animation-director/SKILL.md) | アニメ監督：手描き・ストップモーション・実験アニメの短編、CM、音楽映像 | アニメのルールカード（形・美術・タイミング・動き）、キーポーズと変形、カメラとトランジション、音と画の関係、絵コンテと生成プラン |
 | [`film-review`](skills/film-review/SKILL.md) | 完成映像の審査：生成済み動画、タイムライン完成版、アップロード映像の確認と検収 | タイムコード付きの見どころと問題点、重大度の分類、そのまま使う／部分修正／再生成の提案、再利用できる知見 |
 | [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D アセット：Hyper3D で参照画像や既存モデルを、案件で使えるローポリ・リグ付きキャラクターにする | 参照画像のチェック、用途別のポリゴン数とトポロジー、骨格案と自然言語でのボーン編集、カスタム FBX モーション、書き出し検収リスト |
+| [`video-redub`](skills/video-redub/SKILL.md) | 動画の再アフレコ：雑音入り・実写・無音 AI 動画向けの Seed Audio 1.5 音響設計プロンプト作成 | 自動フレーム・原音抽出、音画診断、コピペ可能な 4 層プロンプト、3 トラック分離しやすい帯域設計と 30 言語以上の吹き替え指定 |
+| [`voice-acting`](skills/voice-acting/SKILL.md) | 演技音声：Seed TTS 3.0 公式の 86 制御タグで感情豊かな台本を作成し、音声駆動の微表情演出にも活用 | 感情曲線と口語表現への書き換え、相性の良い 2 タグ組み合わせ、付属スクリプトでのホワイトリスト・競合・尺チェック、そのまま貼れる台本 |
 
 ## 実制作サンプル
 
-以下の GIF はすべて実際に生成した完成映像から数秒ずつ切り出したものです。映像は HappyWan 動画モデルで生成しました。各サンプルに、使った Skill とその Skill がしたことを書いています。
+### 1. 再アフレコと音声駆動の演技：`video-redub` + `voice-acting`
 
-### 1. 監督 Skill：生成前に絵コンテを審査する
+雑音がある動画や無音 AI 素材に対し、`video-redub` はまずフレームを抽出して画面を確認し、具体的な物理素材と秒単位のタイミングで Seed Audio 1.5 にそのまま貼れる 4 層プロンプトを組みます。後から声・効果音・BGM の 3 トラックにきれいに分離できる帯域設計も含めます：
 
-即夢（Dreamina）のキャンバス上で、まず監督 Skill に参照画像と絵コンテのプロンプトを読ませ、カメラ・物理・連続性の問題を洗い出してから生成します。
+| コーヒーのマクロ再アフレコ（物理フォーリー同期） | 10 秒コラージュ広告の再アフレコ | 実測 3 トラック分離の波形（10.08 秒） |
+| :---: | :---: | :---: |
+| <img src="assets/audio/redub-coffee-macro.gif" alt="コールドブリューのマクロ再アフレコ映像" width="200" /> | <img src="assets/audio/redub-coffee-collage.gif" alt="10 秒コラージュ風コーヒー広告の再アフレコ映像" width="200" /> | <img src="assets/audio/redub-three-stems.jpg" alt="Seed Audio 1.5 から書き出した声・効果音・BGM の 3 本の独立トラック波形" width="420" /> |
+
+呼吸・咳払い・ささやきを含む自然な演技音声（および音声参照による人物の微表情駆動）が必要な場合は、`voice-acting` で Seed TTS 3.0 の公式制御タグを付与してスクリプト検証します。同じカフェの構図で、音声駆動とテキストのみ生成を並べた比較です：
+
+| 3 段階の冒頭演技（陶酔 → 咳払い → ささやき） | 音声参照で駆動した演技（微笑みから涙へ） | テキストのみ生成の比較（表情が硬い） |
+| :---: | :---: | :---: |
+| <img src="assets/audio/voice-acting-coffee-beats.gif" alt="3 段階の感情タグ音声で駆動したコーヒー導入の微表情" width="180" /> | <img src="assets/audio/voice-acting-audio-driven.gif" alt="音声参照で駆動した微表情の演技" width="320" /> | <img src="assets/audio/voice-acting-text-only.gif" alt="テキストのみで生成した比較演技" width="320" /> |
+
+*注：GIF は画面のタイミング・微表情の変化・書き出した実測波形を示すためのものです。実際の音質やトラック分離の聴感差は音声付き原版で確認します。詳しい手順と検証結果は[事例記録](cases/audio-redub-acting-01.md)（中国語）を参照してください。*
+
+### 2. 監督 Skill：生成前に絵コンテを審査する
+
+以下の監督サンプル GIF はすべて実際に生成した完成映像（HappyWan 動画モデルで生成）から数秒ずつ切り出したものです。即夢（Dreamina）のキャンバス上で、まず監督 Skill に参照画像と絵コンテのプロンプトを読ませ、カメラ・物理・連続性の問題を洗い出してから生成します。
 
 | `ai-film-director`：トラック自転車レース | 生成前に止めた 2 つの致命的な問題 |
 | :---: | :---: |
@@ -103,7 +128,7 @@ npx skills add LearnPrompt/carl-design -g --skill color-logic -a claude-code -a 
 | :---: | :---: | :---: |
 | <img src="assets/director/animation-muay-thai.gif" alt="手描き調のムエタイアニメ" width="260" /> | <img src="assets/director/director-mecha.gif" alt="ガラスの連絡通路で戦う 2 体のメカ" width="260" /> | <img src="assets/director/director-punk.gif" alt="アンダーグラウンドロックのドラマーのアップ" width="260" /> |
 
-### 2. `ai-film-director` の出どころ：45 秒のテスト映像 10 本
+### 3. `ai-film-director` の出どころ：45 秒のテスト映像 10 本
 
 `ai-film-director` の監督ノウハウはこの 10 本から抽出したものです。会話劇、異世界、アクション、CM、レトロカートゥーン、手描きアニメまで扱っています。どの作品もプロンプトで出来事が一歩ずつどう起きるかを書き、参照画像には「誰か」「どこか」「どういう構造か」と一枚ずつ役割を与えました。
 
@@ -115,9 +140,9 @@ npx skills add LearnPrompt/carl-design -g --skill color-logic -a claude-code -a 
 | :---: | :---: | :---: |
 | <img src="assets/film/film-cd-player.gif" alt="レトロなポータブル CD プレーヤーの分解図" width="260" /> | <img src="assets/film/film-piano.gif" alt="カートゥーンの運送屋が青ざめる" width="260" /> | <img src="assets/film/film-upstairs.gif" alt="集合住宅の断面で 4 世帯が同時に音を出す" width="260" /> |
 
-*注：この 10 本は第 1 部の監督 Skill より前に作ったものです。`ai-film-director` はこれらから抽出したもので、現行バージョンの Skill で生成した映像ではありません。*
+*注：この 10 本は第 2 部の監督 Skill より前に作ったものです。`ai-film-director` はこれらから抽出したもので、現行バージョンの Skill で生成した映像ではありません。*
 
-### 3. `hyper3d-asset-workflow`：AI 3D モデルのローポリ化とリギング
+### 4. `hyper3d-asset-workflow`：AI 3D モデルのローポリ化とリギング
 
 AI 生成の 3D モデルを実案件で使えるポリゴン数まで減らし、ボーンを入れ、自分のモーションを適用し、書き出したファイルをローカルの 3D ソフトで一つずつ確認します。
 
@@ -132,7 +157,7 @@ AI 生成の 3D モデルを実案件で使えるポリゴン数まで減らし�
 
 *注：面数はすべて書き出したファイルをローカルで実測した値です。リグは 61 関節で、そのうち 30 が指。カスタムモーションは約 10.73 秒の 1 クリップとして書き出されました。この Skill で確認済みなのは書き出しファイルの検査と、Web 版でのカスタム FBX のアップロード・適用・書き出し 1 回分です。生成から納品までの完全自動フローは未検証です。詳しくは[検証結果](skills/hyper3d-asset-workflow/核查结果.md)（中国語）を参照してください。*
 
-### 4. `color-logic`：`SIGNAL` ポスターの配色診断と部分リカラー
+### 5. `color-logic`：`SIGNAL` ポスターの配色診断と部分リカラー
 
 目標：中央の音波を第一視認ポイントにすること。診断に基づき、濃紺と紙白のベースを保ったまま音波だけに朱オレンジを差し、ポスター構造を壊さず焦点を確立しています：
 
@@ -158,7 +183,9 @@ carl-design/
     ├── cinematic-realism/       # 映画リアリズム
     ├── animation-director/      # アニメ監督
     ├── film-review/             # 完成映像の審査
-    └── hyper3d-asset-workflow/  # 3D ローポリとリギング
+    ├── hyper3d-asset-workflow/  # 3D ローポリとリギング
+    ├── video-redub/             # Seed Audio 1.5 動画の再アフレコと音響設計
+    └── voice-acting/            # Seed TTS 3.0 感情・非言語タグ演技
 ```
 
 ## 今後の予定

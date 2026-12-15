@@ -6,7 +6,7 @@
 npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 ```
 
-An AI design, film-directing, and 3D-asset skill suite for visual and video creators: turning field-tested **color judgment, poster edits, AI film and animation direction, finished-video review, and 3D low-poly and rigging** into reusable agent workflows.
+An AI design, film-directing, audio, and 3D-asset skill suite for visual and video creators: turning field-tested **color judgment, poster edits, AI film and animation direction, finished-video review, video redubbing & voice acting, and 3D low-poly and rigging** into reusable agent workflows.
 
 ![Frame from *The Ship That Carries a City*: a colossal whale carrying a lit town past a lighthouse](assets/film-pilot-hero.jpg)
 
@@ -17,10 +17,10 @@ Most AI visuals go wrong before the prompt is written: nobody decided **what the
 Carl Design works on that layer:
 
 1. **Design decisions before generation prompts**: Replace vague adjectives like "cinematic" or "premium" with concrete visual hierarchy, color roles, camera intent, and observable acting beats.
-2. **One standard across stills and moving images**: `color-logic` handles focal point, color allocation, and structure-safe edits for posters, brands, and products. Moving images go to four directing skills, each covering one job: `ai-film-director` builds the full directing plan, `cinematic-realism` focuses on believable characters, performance, and cinematic language, `animation-director` focuses on hand-drawn, stop-motion, and experimental animation, and `film-review` reviews finished videos. Each one works on its own. 3D assets go to `hyper3d-asset-workflow`, which handles low-poly, rigging, motion import, and export checks.
+2. **One standard across stills, video, audio, and 3D**: `color-logic` handles focal point, color allocation, and structure-safe edits for posters, brands, and products. Moving images go to four directing skills, each covering one job: `ai-film-director` builds the full directing plan, `cinematic-realism` focuses on believable characters, performance, and cinematic language, `animation-director` focuses on hand-drawn, stop-motion, and experimental animation, and `film-review` reviews finished videos; each works on its own. Audio goes to two skills: `video-redub` extracts frames and writes 4-layer Seed Audio 1.5 redubbing prompts designed for clean 3-stem separation, and `voice-acting` turns flat lines into expressive Seed TTS 3.0 scripts validated against all 86 official inline tags. 3D assets go to `hyper3d-asset-workflow`, handling low-poly, rigging, motion import, and export checks.
 3. **Grounded in real production cases**: Every skill distills proven workflows, visual comparisons, and review checklists from real projects. Each new project is logged end to end in [`cases/`](cases/README.md), so the next similar problem starts from what actually worked.
 
-> How it relates to `carl-content-skills`: `carl-content-skills` handles topics, articles, scripts, editing, and publishing. **Carl Design focuses strictly on visual design and filmmaking**: color, posters, art direction, film and animation directing plans, finished-video review, and 3D assets.
+> How it relates to `carl-content-skills`: `carl-content-skills` handles topics, articles, scripts, editing, and publishing. **Carl Design focuses strictly on visual design, filmmaking, and sound**: color, posters, art direction, film and animation directing plans, finished-video review, video redubbing & voice acting, and 3D assets.
 
 ## Quick Start
 
@@ -54,33 +54,58 @@ Drop in an image, a brief, or a story idea. If you're not sure which skill fits,
 /hyper3d-asset-workflow Turn this original character design into a low-poly game character: keep the costume details, rig it, and make it ready for imported motion. Check the reference images first, then recommend low-poly settings and a rigging plan. Confirm the cost with me before any paid submission.
 ```
 
-Skills chain within one project: a directing skill sets the plan → `color-logic` tunes keyframe color → `film-review` signs off on the generated cut.
+```text
+/video-redub Here is my 10-second collage-style coffee ad /path/to/coffee.mp4. It only has flat background music with no foley or voiceover. Extract frames first, then give me a copy-ready 3-track Seed Audio 1.5 redub prompt.
+```
+
+```text
+/voice-acting Turn this dry line into an expressive Seed TTS 3.0 script with emotional turns and vocal tags, then run the validator: "Mmm, this tastes amazing—whispering, actually even my narration and acting are AI."
+```
+
+Skills chain within one project: a directing skill sets the plan → `color-logic` tunes keyframe color → `film-review` signs off on the generated cut → `video-redub` / `voice-acting` upgrade the soundtrack or drive vocal micro-expressions.
 
 Install a single skill:
 
 ```bash
-npx skills add LearnPrompt/carl-design -g --skill color-logic -a claude-code -a codex -y
+npx skills add LearnPrompt/carl-design -g --skill video-redub -a claude-code -a codex -y
+npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a codex -y
 ```
 
 ## Included Skills
 
 | Skill | Best For | Core Deliverables |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | Not sure which skill to use, or a project that chains several skills | Routes to the six skills below; hands topics, scripts, editing, and publishing back to `carl-content-skills` |
+| [`carl-design`](skills/carl-design/SKILL.md) | Not sure which skill to use, or a project that chains several skills | Routes to the eight skills below; hands topics, scripts, editing, and publishing back to `carl-content-skills` |
 | [`color-logic`](skills/color-logic/SKILL.md) | Color analysis, creation, and structure-preserving recoloring for posters, brands, products, and video keyframes | Focal-point diagnosis, color role allocation with HEX targets, generation prompt or locked-structure English edit prompt |
 | [`ai-film-director`](skills/ai-film-director/SKILL.md) | General directing: full plans from an idea, script, or references for films, commercials, documentaries, animation, and worldbuilding | Core concept, visual research translation, minimal reference-asset plan, timed storyboard, sound direction, final video prompt, and review checklist |
 | [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | Cinematic realism: narrative, commercial, fashion, and experimental films built on believable characters, physical worlds, and film language | A screen event worth shooting, director-method research turned into original choices, character and identity assets, performance, blocking, light and color, editing, sound, video prompt |
 | [`animation-director`](skills/animation-director/SKILL.md) | Animation directing: hand-drawn, stop-motion, and experimental shorts, ads, and music videos | Animation rule card (shape, art, timing, motion), key poses and deformation, camera and transitions, sound-picture design, storyboard and generation plan |
 | [`film-review`](skills/film-review/SKILL.md) | Finished-video review: generated clips, timeline cuts, or uploaded films | Timecoded highlights and issues, severity levels, keep / local fix / regenerate recommendations, reusable lessons |
 | [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D assets: turn reference images or existing models into project-ready low-poly, rigged characters with Hyper3D | Reference-image checks, polycount and topology by use case, skeleton plan and natural-language bone editing, custom FBX motion, export checklist |
+| [`video-redub`](skills/video-redub/SKILL.md) | Video redubbing: write Seed Audio 1.5 sound-design prompts for noisy, live-action, or silent AI clips | Automatic frame & original-audio extraction, audio-visual diagnosis, copy-ready 4-layer prompt, clean 3-stem separation & 30+ language dubbing structure |
+| [`voice-acting`](skills/voice-acting/SKILL.md) | Emotional voice acting: craft Seed TTS 3.0 scripts with 86 inline control tags, or drive character micro-expressions from audio | Emotional arc & spoken-word rewrite, complementary tag pairs, bundled whitelist/conflict/duration validator, copy-ready line |
 
 ## Sample Outputs
 
-Every animation below is a few seconds clipped from an actually generated film. All films were generated with the HappyWan video model. Each group says which skill was used and what it did.
+### 1. Video redubbing & audio-driven acting: `video-redub` + `voice-acting`
 
-### 1. Directing skills: review the storyboard before generating
+For noisy, dry, or silent clips, `video-redub` extracts frames first, then writes a copy-ready 4-layer Seed Audio 1.5 prompt anchored to concrete physical foley and exact timestamps, keeping frequency headroom clean for 3-track stem separation (Vocal / SFX / BGM):
 
-Inside the Jimeng (Dreamina) canvas, a directing skill first reads the reference images and the storyboard prompt, flags camera, physics, and continuity problems, and only then does the shot get generated.
+| Cold-brew macro foley redub | 10s collage ad redub | Measured 3-track stem waveforms (10.08s) |
+| :---: | :---: | :---: |
+| <img src="assets/audio/redub-coffee-macro.gif" alt="Cold-brew macro redub clip" width="200" /> | <img src="assets/audio/redub-coffee-collage.gif" alt="10-second vintage collage coffee ad redub clip" width="200" /> | <img src="assets/audio/redub-three-stems.jpg" alt="Real separated vocal, SFX, and BGM waveforms exported from Seed Audio 1.5" width="420" /> |
+
+When a line needs natural breath, coughing, whispers, or audio-driven facial acting, `voice-acting` rewrites dry copy with validated Seed TTS 3.0 inline tags. Under the same café setup, audio-driven acting vs. text-only generation:
+
+| 3-beat intro (bliss → cough → whisper) | Audio-driven acting (smile shifts to tears) | Text-only control (flatter delivery) |
+| :---: | :---: | :---: |
+| <img src="assets/audio/voice-acting-coffee-beats.gif" alt="Three-beat coffee intro micro-expressions driven by tagged audio" width="180" /> | <img src="assets/audio/voice-acting-audio-driven.gif" alt="Audio-driven micro-expression acting" width="320" /> | <img src="assets/audio/voice-acting-text-only.gif" alt="Text-only comparison acting" width="320" /> |
+
+*Note: Silent GIFs show visual timing, facial micro-expressions, and real exported waveforms; actual sound fidelity and stem listening require the full clips with audio. Full workflow and validation notes are in the [case log](cases/audio-redub-acting-01.md) (Chinese).*
+
+### 2. Directing skills: review the storyboard before generating
+
+Every directing animation below is a few seconds clipped from an actually generated film (generated with the HappyWan video model). Inside the Jimeng (Dreamina) canvas, a directing skill first reads the reference images and the storyboard prompt, flags camera, physics, and continuity problems, and only then does the shot get generated.
 
 | `ai-film-director`: track-cycling race | Two hard flaws caught before generation |
 | :---: | :---: |
@@ -103,7 +128,7 @@ More genres directed in the same canvas:
 | :---: | :---: | :---: |
 | <img src="assets/director/animation-muay-thai.gif" alt="Hand-drawn Muay Thai animation" width="260" /> | <img src="assets/director/director-mecha.gif" alt="Two mechs fighting in a glass skybridge" width="260" /> | <img src="assets/director/director-punk.gif" alt="Close-up of an underground rock drummer" width="260" /> |
 
-### 2. Where `ai-film-director` comes from: ten 45-second test films
+### 3. Where `ai-film-director` comes from: ten 45-second test films
 
 `ai-film-director` distills its directing lessons from these ten films, which span quiet drama, worldbuilding, fights, commercials, retro cartoons, and hand-drawn animation. Each prompt spells out how events unfold step by step, and each reference image has one job: who, where, or how the object is built.
 
@@ -115,9 +140,9 @@ More genres directed in the same canvas:
 | :---: | :---: | :---: |
 | <img src="assets/film/film-cd-player.gif" alt="Exploded view of a retro portable CD player" width="260" /> | <img src="assets/film/film-piano.gif" alt="A cartoon mover's horrified face" width="260" /> | <img src="assets/film/film-upstairs.gif" alt="Four apartments in a building cross-section make noise together" width="260" /> |
 
-*Note: These films predate the directing skills in section 1. `ai-film-director` was distilled from them, so they were not generated with the current version of the skill.*
+*Note: These films predate the directing skills in section 2. `ai-film-director` was distilled from them, so they were not generated with the current version of the skill.*
 
-### 3. `hyper3d-asset-workflow`: low-poly and rigging for AI-generated 3D
+### 4. `hyper3d-asset-workflow`: low-poly and rigging for AI-generated 3D
 
 Bring AI-generated 3D models down to a polycount a real project can use, rig them, retarget your own motion, and verify every export in local 3D software.
 
@@ -132,7 +157,7 @@ Bring AI-generated 3D models down to a polycount a real project can use, rig the
 
 *Note: All face counts were measured on the exported files. The rig has 61 joints, 30 of them in the fingers; the retargeted custom motion exported as one complete clip of about 10.73 seconds. This skill has verified the exported files and one web upload-retarget-export run of a custom FBX; fully automated end-to-end generation is not yet verified. See the [verification notes](skills/hyper3d-asset-workflow/核查结果.md) (Chinese).*
 
-### 4. `color-logic`: `SIGNAL` Poster Diagnosis & Targeted Recolor
+### 5. `color-logic`: `SIGNAL` Poster Diagnosis & Targeted Recolor
 
 Goal: make the center soundwave the first thing viewers see. The diagnosis keeps the ink-blue and paper-white base and adds a single vermilion-orange accent on the soundwave instead of repainting the whole poster:
 
@@ -158,7 +183,9 @@ carl-design/
     ├── cinematic-realism/       # Cinematic realism
     ├── animation-director/      # Animation directing
     ├── film-review/             # Finished-video review
-    └── hyper3d-asset-workflow/  # 3D low-poly and rigging
+    ├── hyper3d-asset-workflow/  # 3D low-poly and rigging
+    ├── video-redub/             # Seed Audio 1.5 video redubbing & sound design
+    └── voice-acting/            # Seed TTS 3.0 emotional & vocal tag acting
 ```
 
 ## Roadmap
