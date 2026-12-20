@@ -6,7 +6,7 @@
 npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 ```
 
-An AI design, film-directing, audio, and 3D-asset skill suite for visual and video creators: turning field-tested **color judgment, poster edits, AI film and animation direction, finished-video review, video redubbing & voice acting, and 3D low-poly and rigging** into reusable agent workflows.
+An AI design, film-directing, audio, and 3D skill suite for visual and video creators: turning field-tested **color judgment, poster edits, AI film and animation direction, finished-video review, video redubbing & voice acting, 3D low-poly and rigging, and Blender 4K 3D world reconstruction with multi-machine acceleration** into reusable agent workflows.
 
 ![Frame from *The Ship That Carries a City*: a colossal whale carrying a lit town past a lighthouse](assets/film-pilot-hero.jpg)
 
@@ -17,10 +17,10 @@ Most AI visuals go wrong before the prompt is written: nobody decided **what the
 Carl Design works on that layer:
 
 1. **Design decisions before generation prompts**: Replace vague adjectives like "cinematic" or "premium" with concrete visual hierarchy, color roles, camera intent, and observable acting beats.
-2. **One standard across stills, video, audio, and 3D**: `color-logic` handles focal point, color allocation, and structure-safe edits for posters, brands, and products. Moving images go to four directing skills, each covering one job: `ai-film-director` builds the full directing plan, `cinematic-realism` focuses on believable characters, performance, and cinematic language, `animation-director` focuses on hand-drawn, stop-motion, and experimental animation, and `film-review` reviews finished videos; each works on its own. Audio goes to two skills: `video-redub` extracts frames and writes 4-layer Seed Audio 1.5 redubbing prompts designed for clean 3-stem separation, and `voice-acting` turns flat lines into expressive Seed TTS 3.0 scripts validated against all 86 official inline tags. 3D assets go to `hyper3d-asset-workflow`, handling low-poly, rigging, motion import, and export checks.
+2. **One standard across stills, video, audio, and 3D**: `color-logic` handles focal point, color allocation, and structure-safe edits for posters, brands, and products. Moving images go to four directing skills, each covering one job: `ai-film-director` builds the full directing plan, `cinematic-realism` focuses on believable characters, performance, and cinematic language, `animation-director` focuses on hand-drawn, stop-motion, and experimental animation, and `film-review` reviews finished videos; each works on its own. Audio goes to two skills: `video-redub` extracts frames and writes 4-layer Seed Audio 1.5 redubbing prompts designed for clean 3-stem separation, and `voice-acting` turns flat lines into expressive Seed TTS 3.0 scripts validated against all 86 official inline tags. 3D goes to two skills: `hyper3d-asset-workflow` handles low-poly, rigging, motion import, and export checks for standalone assets, while `blender-4k-world` builds photoreal 4K 3D worlds in Blender with 3-tier progressive rendering, multi-machine/Colab segment scheduling, and 0-frame-rerender finishing.
 3. **Grounded in real production cases**: Every skill distills proven workflows, visual comparisons, and review checklists from real projects. Each new project is logged end to end in [`cases/`](cases/README.md), so the next similar problem starts from what actually worked.
 
-> How it relates to `carl-content-skills`: `carl-content-skills` handles topics, articles, scripts, editing, and publishing. **Carl Design focuses strictly on visual design, filmmaking, and sound**: color, posters, art direction, film and animation directing plans, finished-video review, video redubbing & voice acting, and 3D assets.
+> How it relates to `carl-content-skills`: `carl-content-skills` handles topics, articles, scripts, editing, and publishing. **Carl Design focuses strictly on visual design, filmmaking, and sound**: color, posters, art direction, film and animation directing plans, finished-video review, video redubbing & voice acting, 3D assets, and Blender 4K 3D world production.
 
 ## Quick Start
 
@@ -55,6 +55,10 @@ Drop in an image, a brief, or a story idea. If you're not sure which skill fits,
 ```
 
 ```text
+/blender-4k-world Rebuild a 60-second 4K historical-site walkthrough in local Blender 5.2+. Run the preflight check first to benchmark tile size and denoiser settings, get my sign-off on the SVG camera route and clay preview, then schedule full segments across local machines and Colab with 0-frame-rerender audio finishing.
+```
+
+```text
 /video-redub Here is my 10-second collage-style coffee ad /path/to/coffee.mp4. It only has flat background music with no foley or voiceover. Extract frames first, then give me a copy-ready 3-track Seed Audio 1.5 redub prompt.
 ```
 
@@ -67,6 +71,7 @@ Skills chain within one project: a directing skill sets the plan → `color-logi
 Install a single skill:
 
 ```bash
+npx skills add LearnPrompt/carl-design -g --skill blender-4k-world -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill video-redub -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a codex -y
 ```
@@ -75,13 +80,14 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 | Skill | Best For | Core Deliverables |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | Not sure which skill to use, or a project that chains several skills | Routes to the eight skills below; hands topics, scripts, editing, and publishing back to `carl-content-skills` |
+| [`carl-design`](skills/carl-design/SKILL.md) | Not sure which skill to use, or a project that chains several skills | Routes to the nine skills below; hands topics, scripts, editing, and publishing back to `carl-content-skills` |
 | [`color-logic`](skills/color-logic/SKILL.md) | Color analysis, creation, and structure-preserving recoloring for posters, brands, products, and video keyframes | Focal-point diagnosis, color role allocation with HEX targets, generation prompt or locked-structure English edit prompt |
 | [`ai-film-director`](skills/ai-film-director/SKILL.md) | General directing: full plans from an idea, script, or references for films, commercials, documentaries, animation, and worldbuilding | Core concept, visual research translation, minimal reference-asset plan, timed storyboard, sound direction, final video prompt, and review checklist |
 | [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | Cinematic realism: narrative, commercial, fashion, and experimental films built on believable characters, physical worlds, and film language | A screen event worth shooting, director-method research turned into original choices, character and identity assets, performance, blocking, light and color, editing, sound, video prompt |
 | [`animation-director`](skills/animation-director/SKILL.md) | Animation directing: hand-drawn, stop-motion, and experimental shorts, ads, and music videos | Animation rule card (shape, art, timing, motion), key poses and deformation, camera and transitions, sound-picture design, storyboard and generation plan |
 | [`film-review`](skills/film-review/SKILL.md) | Finished-video review: generated clips, timeline cuts, or uploaded films | Timecoded highlights and issues, severity levels, keep / local fix / regenerate recommendations, reusable lessons |
 | [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D assets: turn reference images or existing models into project-ready low-poly, rigged characters with Hyper3D | Reference-image checks, polycount and topology by use case, skeleton plan and natural-language bone editing, custom FBX motion, export checklist |
+| [`blender-4k-world`](skills/blender-4k-world/SKILL.md) | Blender 4K 3D worlds: photoreal scene reconstruction, multi-machine/Colab rendering, and 0-frame-rerender finishing | Hardware preflight script, SVG camera map & render-vs-photo blind review, 3-tier progressive rendering, SHA-256 segment assembly, 0-frame-rerender audio/title pipeline |
 | [`video-redub`](skills/video-redub/SKILL.md) | Video redubbing: write Seed Audio 1.5 sound-design prompts for noisy, live-action, or silent AI clips | Automatic frame & original-audio extraction, audio-visual diagnosis, copy-ready 4-layer prompt, clean 3-stem separation & 30+ language dubbing structure |
 | [`voice-acting`](skills/voice-acting/SKILL.md) | Emotional voice acting: craft Seed TTS 3.0 scripts with 86 inline control tags, or drive character micro-expressions from audio | Emotional arc & spoken-word rewrite, complementary tag pairs, bundled whitelist/conflict/duration validator, copy-ready line |
 
@@ -184,6 +190,7 @@ carl-design/
     ├── animation-director/      # Animation directing
     ├── film-review/             # Finished-video review
     ├── hyper3d-asset-workflow/  # 3D low-poly and rigging
+    ├── blender-4k-world/        # Blender 4K 3D world reconstruction & multi-machine acceleration
     ├── video-redub/             # Seed Audio 1.5 video redubbing & sound design
     └── voice-acting/            # Seed TTS 3.0 emotional & vocal tag acting
 ```

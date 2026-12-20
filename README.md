@@ -6,7 +6,7 @@
 npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 ```
 
-面向视觉与影像创作者的 AI 设计、导演、声音与 3D 资产 Skill 合集：把真实项目里验证过的**配色判断、海报改稿、AI 电影与动画导演编排、成片验收、视频重配音与情绪表演配音、3D 低模与骨骼绑定**做成拿来就能用的工作流。
+面向视觉与影像创作者的 AI 设计、导演、声音与 3D 资产 Skill 合集：把真实项目里验证过的**配色判断、海报改稿、AI 电影与动画导演编排、成片验收、视频重配音与情绪表演配音、3D 低模与骨骼绑定、Blender 4K 三维世界重建与多机加速**做成拿来就能用的工作流。
 
 ![《背着一座城的船》成片抽帧：背着整座灯火小镇的巨鲸游过灯塔](assets/film-pilot-hero.jpg)
 
@@ -17,10 +17,10 @@ npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 Carl Design 管的就是这一层：
 
 1. **先做设计判断，再出生成指令**：不堆“高级感”“电影感”这类空话，先把视觉主次、色彩分工、机位意图和表演过程写实。
-2. **静图、影像、声音与 3D 同一套标准**：海报、品牌、产品视觉交给 `color-logic` 管焦点和配色；影像交给四个导演 Skill，各管一段：`ai-film-director` 出完整导演方案，`cinematic-realism` 专攻可信人物、表演和电影视听语言，`animation-director` 专攻手绘、定格和实验动画，`film-review` 专门审已经做出来的成片，四个都能单独使用。声音交给两个配音 Skill：`video-redub` 负责看片拆帧、写 Seed Audio 1.5 四层重配音提示语与三轨分离规划，`voice-acting` 负责用 Seed TTS 3.0 官方 86 项控制标签编排台词情绪弧线与副语言表演。3D 资产交给 `hyper3d-asset-workflow`，负责低模、骨骼绑定、动作导入和导出验收。
+2. **静图、影像、声音与 3D 同一套标准**：海报、品牌、产品视觉交给 `color-logic` 管焦点和配色；影像交给四个导演 Skill，各管一段：`ai-film-director` 出完整导演方案，`cinematic-realism` 专攻可信人物、表演和电影视听语言，`animation-director` 专攻手绘、定格和实验动画，`film-review` 专门审已经做出来的成片，四个都能单独使用。声音交给两个配音 Skill：`video-redub` 负责看片拆帧、写 Seed Audio 1.5 四层重配音提示语与三轨分离规划，`voice-acting` 负责用 Seed TTS 3.0 官方 86 项控制标签编排台词情绪弧线与副语言表演。3D 交给两个 Skill：`hyper3d-asset-workflow` 负责单资产低模、骨骼绑定、动作导入与导出验收，`blender-4k-world` 负责用 Blender 搭建照片级 4K 三维世界、三级渐进渲染、多机/Colab 分片调度与 0 帧重渲后期合成。
 3. **从真实案例持续沉淀**：每个 Skill 都来自真实项目复盘，保留已验证的做法、对照样张与复核点；每条新项目的全过程记进 [`cases/`](cases/README.md)，下次遇到相似问题直接查。
 
-> 与 `carl-content-skills` 的分工：`carl-content-skills` 负责选题、写稿、口播脚本、剪辑与发布；**Carl Design 专注视觉、影像与声音设计本身**：配色、海报、艺术指导、电影与动画导演方案、成片审查、视频重配音与情绪表演配音、3D 资产。
+> 与 `carl-content-skills` 的分工：`carl-content-skills` 负责选题、写稿、口播脚本、剪辑与发布；**Carl Design 专注视觉、影像与声音设计本身**：配色、海报、艺术指导、电影与动画导演方案、成片审查、视频重配音与情绪表演配音、3D 资产与 Blender 4K 三维场景制作。
 
 ## 怎么用
 
@@ -55,6 +55,10 @@ Carl Design 管的就是这一层：
 ```
 
 ```text
+/blender-4k-world 用本机 Blender 5.2+ 重建一段 60 秒 4K 历史遗址漫游短片。先跑环境体检脚本测出分块与去噪最优配置，做完史料考据、SVG 运镜图与灰模试片经我确认后，再按完整镜头段分配本机与 Colab 渲染，后期用 finish.py 保留 0 帧重渲换声能力。
+```
+
+```text
 /video-redub 这是我的 10 秒咖啡产品剪贴风视频 /path/to/coffee.mp4，原版只有干配乐没有音效和旁白。先抽帧看画面，再给我一版可直接复制进 Seed Audio 1.5 的三轨重配音提示语。
 ```
 
@@ -67,6 +71,7 @@ Carl Design 管的就是这一层：
 只装单个 Skill：
 
 ```bash
+npx skills add LearnPrompt/carl-design -g --skill blender-4k-world -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill video-redub -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a codex -y
 ```
@@ -75,13 +80,14 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 | Skill | 适用场景 | 核心交付 |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | 不确定该用哪个 Skill，或一个项目要串起好几个 Skill | 按素材和目标分流到下面八个 Skill；选题、口播、剪辑、发布交回 `carl-content-skills` |
+| [`carl-design`](skills/carl-design/SKILL.md) | 不确定该用哪个 Skill，或一个项目要串起好几个 Skill | 按素材和目标分流到下面九个 Skill；选题、口播、剪辑、发布交回 `carl-content-skills` |
 | [`color-logic`](skills/color-logic/SKILL.md) | 海报、品牌视觉、产品图、视频关键帧的配色分析、新建与保结构改色 | 视觉焦点诊断、颜色分工与色值参考、生图 Prompt 或锁定主体／文字／构图的英文编辑指令 |
 | [`ai-film-director`](skills/ai-film-director/SKILL.md) | 综合导演：从创意、剧本或参考发展完整方案，电影、广告、纪录片、动画、异世界都能做 | 创意核心、视觉研究转译、最小充分参考资产表、带时间轴的导演分镜、声音设计、最终视频 Prompt 与成片验收 |
 | [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | 电影写实：以可信人物、物质关系和电影语言为核心的剧情、商业、时装与实验影像 | 值得拍的银幕事件、导演方法研究与原创转译、角色与身份资产、表演、调度、色光、剪辑与声音设计、视频 Prompt |
 | [`animation-director`](skills/animation-director/SKILL.md) | 动画导演：二维手绘、定格与实验动画的短片、广告和音乐影像 | 动画规则卡（形状、美术、时间与运动）、关键姿势与形变、镜头与转场、声画关系、分镜与生成方案 |
 | [`film-review`](skills/film-review/SKILL.md) | 成片审查：已生成的视频、时间轴成片或上传影片的看片与验收 | 带时间码的亮点与问题、严重程度分级、保留／局部调整／重新生成建议、可复用经验 |
 | [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D 资产：用 Hyper3D 把参考图或已有模型做成能进项目的低模、绑骨角色 | 参考图检查、按用途选的面数与拓扑、骨架方案与自然语言骨骼编辑、自定义 FBX 动作接入、导出验收清单 |
+| [`blender-4k-world`](skills/blender-4k-world/SKILL.md) | Blender 4K 三维世界：从考据、程序化建场到多机/Colab 渲染与 0 帧重渲后期合成 | 开工硬件体检脚本、SVG 运镜图与左渲染右实拍盲审、三级渐进渲染、分片 SHA-256 合并、0 帧重渲换声/加片头管线 |
 | [`video-redub`](skills/video-redub/SKILL.md) | 视频重配音：给有杂音、实拍或无声 AI 视频写 Seed Audio 1.5 声音设计提示语 | 自动抽帧与原声提取、声画诊断卡、四层结构化可复制提示语、三轨分离友好规划与 30+ 语种翻配写法 |
 | [`voice-acting`](skills/voice-acting/SKILL.md) | 情绪表演配音：用 Seed TTS 3.0 86 项控制标签编排高表现力台词，或音频驱动人物微表情 | 情绪弧线与口语语气词改写、双标签黄金组合、自带脚本白名单与冲突/时长校验、一键可复制台词 |
 
@@ -184,6 +190,7 @@ carl-design/
     ├── animation-director/      # 动画导演
     ├── film-review/             # 成片审查
     ├── hyper3d-asset-workflow/  # 3D 低模与骨骼绑定
+    ├── blender-4k-world/        # Blender 4K 三维世界重建与多机/Colab 加速
     ├── video-redub/             # Seed Audio 1.5 视频重配音与声音设计
     └── voice-acting/            # Seed TTS 3.0 情绪与副语言标签表演
 ```

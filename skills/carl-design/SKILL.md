@@ -1,6 +1,6 @@
 ---
 name: carl-design
-description: Carl Design 的统一入口。按手里的素材和要交的东西分流：完整导演方案交给 ai-film-director，可信人物、表演、物质世界与电影视听语言交给 cinematic-realism，手绘、定格、实验动画交给 animation-director，已有成片审查验收交给 film-review，配色、海报、品牌视觉与关键帧改色交给 color-logic，3D 模型的低模、骨骼绑定、动作导入与导出验收交给 hyper3d-asset-workflow，视频重配音与声音设计提示语交给 video-redub，台词情绪与副语言标签表演交给 voice-acting；选题、口播、剪辑、发布交回 carl-content-skills。
+description: Carl Design 的统一入口。按手里的素材和要交的东西分流：完整导演方案交给 ai-film-director，可信人物、表演、物质世界与电影视听语言交给 cinematic-realism，手绘、定格、实验动画交给 animation-director，已有成片审查验收交给 film-review，配色、海报、品牌视觉与关键帧改色交给 color-logic，3D 模型的低模、骨骼绑定、动作导入与导出验收交给 hyper3d-asset-workflow，Blender 4K 照片级三维世界重建与多机/Colab 加速交给 blender-4k-world，视频重配音与声音设计提示语交给 video-redub，台词情绪与副语言标签表演交给 voice-acting；选题、口播、剪辑、发布交回 carl-content-skills。
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,7 @@ disable-model-invocation: true
 | 已有成片要审查、看片验收、定留用或重做 | `film-review` |
 | 配色、海报、品牌视觉、产品图，或给关键帧改色 | `color-logic` |
 | 把参考图或已有模型做成可用的 3D 资产：低模、骨骼绑定、自定义动作、PBR 材质与导出验收 | `hyper3d-asset-workflow` |
+| 用代码驱动 Blender 重建照片级 4K 三维场景、防崩盘体检、三级渲染、多机/Colab 加速与 0 帧重渲后期合成 | `blender-4k-world` |
 | 给有杂音、实拍或无声视频重新配音、写 Seed Audio 1.5 四层声音设计提示语、规划三轨分离或多语种翻配 | `video-redub` |
 | 把平淡台词改成带情绪弧线、口语语气词和 Seed TTS 3.0 官方控制标签的高表现力表演台词（或用于音频驱动视频表演） | `voice-acting` |
 | 选题、写稿、口播脚本、剪辑、封面标题、发布与复盘 | 交回 `carl-content-skills` 的 `carl-content` 路由 |
@@ -23,6 +24,7 @@ disable-model-invocation: true
 - 交给导演类 Skill 时带上已确认的概念、角色、资产、时长、模型选择和当前所处阶段，从那一步接着做，不重做已定的部分。
 - 交给 `color-logic` 时带上目标（第一眼要看到什么、用在哪）、参考图和必须保留的元素（文字、主体、构图、品牌色）。
 - 交给 `hyper3d-asset-workflow` 时带上用途（静态展示、游戏道具、动画角色等）、目标软件、参考图或已有模型、要交的格式和必测动作；付费提交仍按它的规则先确认费用。
+- 交给 `blender-4k-world` 时带上重建主题、目标时长与可用算力设备清单（本机/备用机/Colab），先跑 `scripts/check_blender_env.py` 体检并过 SVG 运镜图与分镜确认关，再进 4K 终渲。
 - 交给 `film-review` 时带上要审的视频或版本、审查范围，有导演意图就一起给；审查只出意见，不自动重做。
 - 交给 `video-redub` 时带上本地视频路径（有视频先跑抽帧与提音频脚本，不盲猜画面）、目标音频模式（纯声场 / 三轨完整 / 多角色对白 / 多语种翻配）和原声需要解决的问题。
 - 交给 `voice-acting` 时带上干台词、角色人设、使用场景和目标秒数，出稿前必须跑完标签校验脚本。

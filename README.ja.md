@@ -6,7 +6,7 @@
 npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 ```
 
-ビジュアル・映像クリエイター向けの AI デザイン・監督・音声・3D アセット Skill 集です。実制作で検証された**配色判断、ポスター修正、AI 映画とアニメの監督設計、完成映像の検収、動画の再アフレコと演技音声、3D のローポリ化とリギング**を、そのまま使えるワークフローとしてまとめています。
+ビジュアル・映像クリエイター向けの AI デザイン・監督・音声・3D Skill 集です。実制作で検証された**配色判断、ポスター修正、AI 映画とアニメの監督設計、完成映像の検収、動画の再アフレコと演技音声、3D のローポリ化とリギング、Blender 4K 三次元世界再構築と複数台高速化**を、そのまま使えるワークフローとしてまとめています。
 
 ![『街を背負う船』のフレーム：灯台の沖を、灯りのともる街を背負って進む巨大なクジラ](assets/film-pilot-hero.jpg)
 
@@ -17,10 +17,10 @@ AI によるビジュアル生成が破綻する原因の多くは、プロン�
 Carl Design はその設計層を担います：
 
 1. **生成前に設計判断を固める**：「高級感」「映画的」といった抽象語を並べる代わりに、視線誘導、色の役割分担、カメラ意図、観察できる演技の流れを具体化します。
-2. **静止画・映像・音声・3D を一貫した基準で扱う**：ポスター・ブランド・商品の配色と焦点設計は `color-logic` が担当します。映像は 4 つの監督 Skill で分担します：`ai-film-director` は監督プラン全体、`cinematic-realism` は信じられる人物・演技・映画的な視聴覚言語、`animation-director` は手描き・ストップモーション・実験アニメ、`film-review` は完成映像の審査で、どれも単独で使えます。音声は 2 つの Skill で分担します：`video-redub` はフレーム抽出から Seed Audio 1.5 の 4 層再アフレコ設計と 3 トラック分離までを担当し、`voice-acting` は Seed TTS 3.0 公式の 86 制御タグで感情曲線と非言語表現を組み込みます。3D アセットは `hyper3d-asset-workflow` が担当し、ローポリ化、リギング、モーション取り込み、書き出し検収を行います。
+2. **静止画・映像・音声・3D を一貫した基準で扱う**：ポスター・ブランド・商品の配色と焦点設計は `color-logic` が担当します。映像は 4 つの監督 Skill で分担します：`ai-film-director` は監督プラン全体、`cinematic-realism` は信じられる人物・演技・映画的な視聴覚言語、`animation-director` は手描き・ストップモーション・実験アニメ、`film-review` は完成映像の審査で、どれも単独で使えます。音声は 2 つの Skill で分担します：`video-redub` はフレーム抽出から Seed Audio 1.5 の 4 層再アフレコ設計と 3 トラック分離までを担当し、`voice-acting` は Seed TTS 3.0 公式の 86 制御タグで感情曲線と非言語表現を組み込みます。3D は 2 つの Skill で分担します：`hyper3d-asset-workflow` は単体アセットのローポリ化・リギング・書き出し検収を、`blender-4k-world` は Blender によるフォトリアル 4K 三次元世界構築、3 段階レンダリング、複数台／Colab 分散処理、0 フレーム再レンダリング仕上げを担当します。
 3. **実案件の検証から継続的に磨く**：実際の制作事例で確かめた手順、比較サンプル、確認ポイントを Skill 化しています。新しいプロジェクトは企画から完成まで [`cases/`](cases/README.md) に記録し、次に似た課題が出たときに参照できます。
 
-> `carl-content-skills` との役割分担：`carl-content-skills` は企画選定・記事執筆・動画台本・編集・公開を担当し、**Carl Design はビジュアル・映像・音声設計そのもの**（配色、ポスター、アートディレクション、映画・アニメの監督設計、完成映像の審査、動画の再アフレコと演技音声、3D アセット）に専念します。
+> `carl-content-skills` との役割分担：`carl-content-skills` は企画選定・記事執筆・動画台本・編集・公開を担当し、**Carl Design はビジュアル・映像・音声設計そのもの**（配色、ポスター、アートディレクション、映画・アニメの監督設計、完成映像の審査、動画の再アフレコと演技音声、3D アセット、Blender 4K 三次元世界制作）に専念します。
 
 ## 使い方
 
@@ -55,6 +55,10 @@ Carl Design はその設計層を担います：
 ```
 
 ```text
+/blender-4k-world ローカルの Blender 5.2+ で 60 秒の 4K 歴史遺跡ウォークスルー映像を再構築して。まず環境診断スクリプトでタイル幅とデノイザーの最適値を測定し、SVG カメラ経路図とクレイ試写を確認してから、ローカル機と Colab にカット単位で割り振り、仕上げは finish.py の 0 フレーム再レンダリングで音声差し替えできるようにして。
+```
+
+```text
 /video-redub この 10 秒のコラージュ風コーヒー広告 /path/to/coffee.mp4 は BGM だけで効果音とナレーションがありません。先にフレームを抽出して、Seed Audio 1.5 にそのまま貼れる 3 トラック再アフレコ用プロンプトを作って。
 ```
 
@@ -67,6 +71,7 @@ Carl Design はその設計層を担います：
 個別にインストールする場合：
 
 ```bash
+npx skills add LearnPrompt/carl-design -g --skill blender-4k-world -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill video-redub -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a codex -y
 ```
@@ -75,13 +80,14 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 | Skill | 主な用途 | 主な成果物 |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | どの Skill を使うか迷うとき、複数の Skill をつなぐ案件 | 下の 8 つの Skill へ振り分け。企画・台本・編集・公開は `carl-content-skills` へ戻す |
+| [`carl-design`](skills/carl-design/SKILL.md) | どの Skill を使うか迷うとき、複数の Skill をつなぐ案件 | 下の 9 つの Skill へ振り分け。企画・台本・編集・公開は `carl-content-skills` へ戻す |
 | [`color-logic`](skills/color-logic/SKILL.md) | ポスター、ブランド、商品画像、動画キーフレームの配色分析・新規設計・構造維持リカラー | 視線焦点の診断、色役割と HEX 目標値、生成プロンプトまたは文字・構図を固定した英語編集プロンプト |
 | [`ai-film-director`](skills/ai-film-director/SKILL.md) | 総合監督：アイデア・脚本・参考資料から監督プラン全体を組む。映画、CM、ドキュメンタリー、アニメ、異世界制作 | 企画の核、リサーチ翻訳、必要最小限の参照アセット計画、時間軸つき絵コンテ、音響設計、最終動画プロンプト、検収チェック |
 | [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | 映画リアリズム：信じられる人物・物質関係・映画言語を軸にしたドラマ、CM、ファッション、実験映像 | 撮る価値のあるスクリーン上の出来事、監督手法の研究とオリジナルへの翻訳、人物と身元アセット、演技、ブロッキング、光と色、編集、音響、動画プロンプト |
 | [`animation-director`](skills/animation-director/SKILL.md) | アニメ監督：手描き・ストップモーション・実験アニメの短編、CM、音楽映像 | アニメのルールカード（形・美術・タイミング・動き）、キーポーズと変形、カメラとトランジション、音と画の関係、絵コンテと生成プラン |
 | [`film-review`](skills/film-review/SKILL.md) | 完成映像の審査：生成済み動画、タイムライン完成版、アップロード映像の確認と検収 | タイムコード付きの見どころと問題点、重大度の分類、そのまま使う／部分修正／再生成の提案、再利用できる知見 |
 | [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D アセット：Hyper3D で参照画像や既存モデルを、案件で使えるローポリ・リグ付きキャラクターにする | 参照画像のチェック、用途別のポリゴン数とトポロジー、骨格案と自然言語でのボーン編集、カスタム FBX モーション、書き出し検収リスト |
+| [`blender-4k-world`](skills/blender-4k-world/SKILL.md) | Blender 4K 三次元世界：考証・プロシージャル構築から複数台／Colab レンダリング、0 フレーム再レンダリング仕上げまで | 環境診断スクリプト、SVG カメラ経路図と実写比較ブラインド審査、3 段階レンダリング、SHA-256 カット統合、0 フレーム再レンダリング音声・タイトル工程 |
 | [`video-redub`](skills/video-redub/SKILL.md) | 動画の再アフレコ：雑音入り・実写・無音 AI 動画向けの Seed Audio 1.5 音響設計プロンプト作成 | 自動フレーム・原音抽出、音画診断、コピペ可能な 4 層プロンプト、3 トラック分離しやすい帯域設計と 30 言語以上の吹き替え指定 |
 | [`voice-acting`](skills/voice-acting/SKILL.md) | 演技音声：Seed TTS 3.0 公式の 86 制御タグで感情豊かな台本を作成し、音声駆動の微表情演出にも活用 | 感情曲線と口語表現への書き換え、相性の良い 2 タグ組み合わせ、付属スクリプトでのホワイトリスト・競合・尺チェック、そのまま貼れる台本 |
 
@@ -184,6 +190,7 @@ carl-design/
     ├── animation-director/      # アニメ監督
     ├── film-review/             # 完成映像の審査
     ├── hyper3d-asset-workflow/  # 3D ローポリとリギング
+    ├── blender-4k-world/        # Blender 4K 三次元世界再構築と複数台／Colab 高速化
     ├── video-redub/             # Seed Audio 1.5 動画の再アフレコと音響設計
     └── voice-acting/            # Seed TTS 3.0 感情・非言語タグ演技
 ```
