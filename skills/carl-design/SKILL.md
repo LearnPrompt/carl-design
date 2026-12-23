@@ -1,6 +1,6 @@
 ---
 name: carl-design
-description: Carl Design 的统一入口。按手里的素材和要交的东西分流：完整导演方案交给 ai-film-director，可信人物、表演、物质世界与电影视听语言交给 cinematic-realism，手绘、定格、实验动画交给 animation-director，已有成片审查验收交给 film-review，配色、海报、品牌视觉与关键帧改色交给 color-logic，3D 模型的低模、骨骼绑定、动作导入与导出验收交给 hyper3d-asset-workflow，Blender 4K 照片级三维世界重建与多机/Colab 加速交给 blender-4k-world，视频重配音与声音设计提示语交给 video-redub，台词情绪与副语言标签表演交给 voice-acting；选题、口播、剪辑、发布交回 carl-content-skills。
+description: Carl Design 的统一入口。按手里的素材和要交的东西分流：完整导演方案交给 ai-film-director，可信人物、表演、物质世界与电影视听语言交给 cinematic-realism，手绘、定格、实验动画交给 animation-director，用可灵把一句话或一张图做成二维手绘短片交给 kling-anime，已有成片审查验收交给 film-review，配色、海报、品牌视觉与关键帧改色交给 color-logic，3D 模型的低模、骨骼绑定、动作导入与导出验收交给 hyper3d-asset-workflow，Blender 4K 照片级三维世界重建与多机/Colab 加速交给 blender-4k-world，视频重配音与声音设计提示语交给 video-redub，台词情绪与副语言标签表演交给 voice-acting；选题、口播、剪辑、发布交回 carl-content-skills。
 disable-model-invocation: true
 ---
 
@@ -13,6 +13,7 @@ disable-model-invocation: true
 | 从创意、剧本或参考发展完整导演方案，电影、广告、动画都可以；综合项目或不确定偏哪类 | `ai-film-director` |
 | 可信人物、表演、物质世界与电影视听语言：选角、调度、镜头、色光、剪辑、声音 | `cinematic-realism` |
 | 手绘、定格、实验动画的材料、姿态、运动与节奏 | `animation-director` |
+| 用可灵 4.5 Preview 做二维手绘短片：从一句话、一张图或剧本直接要首帧和视频提示语，或只改其中几秒 | `kling-anime` |
 | 已有成片要审查、看片验收、定留用或重做 | `film-review` |
 | 配色、海报、品牌视觉、产品图，或给关键帧改色 | `color-logic` |
 | 把参考图或已有模型做成可用的 3D 资产：低模、骨骼绑定、自定义动作、PBR 材质与导出验收 | `hyper3d-asset-workflow` |

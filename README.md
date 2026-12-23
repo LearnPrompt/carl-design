@@ -17,7 +17,7 @@ npx skills add LearnPrompt/carl-design -g --skill '*' -a claude-code -a codex -y
 Carl Design 管的就是这一层：
 
 1. **先做设计判断，再出生成指令**：不堆“高级感”“电影感”这类空话，先把视觉主次、色彩分工、机位意图和表演过程写实。
-2. **静图、影像、声音与 3D 同一套标准**：海报、品牌、产品视觉交给 `color-logic` 管焦点和配色；影像交给四个导演 Skill，各管一段：`ai-film-director` 出完整导演方案，`cinematic-realism` 专攻可信人物、表演和电影视听语言，`animation-director` 专攻手绘、定格和实验动画，`film-review` 专门审已经做出来的成片，四个都能单独使用。声音交给两个配音 Skill：`video-redub` 负责看片拆帧、写 Seed Audio 1.5 四层重配音提示语与三轨分离规划，`voice-acting` 负责用 Seed TTS 3.0 官方 86 项控制标签编排台词情绪弧线与副语言表演。3D 交给两个 Skill：`hyper3d-asset-workflow` 负责单资产低模、骨骼绑定、动作导入与导出验收，`blender-4k-world` 负责用 Blender 搭建照片级 4K 三维世界、三级渐进渲染、多机/Colab 分片调度与 0 帧重渲后期合成。
+2. **静图、影像、声音与 3D 同一套标准**：海报、品牌、产品视觉交给 `color-logic` 管焦点和配色；影像交给五个导演 Skill，各管一段：`ai-film-director` 出完整导演方案，`cinematic-realism` 专攻可信人物、表演和电影视听语言，`animation-director` 专攻手绘、定格和实验动画，`kling-anime` 把一句话直接写成可灵手绘短片的首帧和视频提示语，`film-review` 专门审已经做出来的成片，五个都能单独使用。声音交给两个配音 Skill：`video-redub` 负责看片拆帧、写 Seed Audio 1.5 四层重配音提示语与三轨分离规划，`voice-acting` 负责用 Seed TTS 3.0 官方 86 项控制标签编排台词情绪弧线与副语言表演。3D 交给两个 Skill：`hyper3d-asset-workflow` 负责单资产低模、骨骼绑定、动作导入与导出验收，`blender-4k-world` 负责用 Blender 搭建照片级 4K 三维世界、三级渐进渲染、多机/Colab 分片调度与 0 帧重渲后期合成。
 3. **从真实案例持续沉淀**：每个 Skill 都来自真实项目复盘，保留已验证的做法、对照样张与复核点；每条新项目的全过程记进 [`cases/`](cases/README.md)，下次遇到相似问题直接查。
 
 > 与 `carl-content-skills` 的分工：`carl-content-skills` 负责选题、写稿、口播脚本、剪辑与发布；**Carl Design 专注视觉、影像与声音设计本身**：配色、海报、艺术指导、电影与动画导演方案、成片审查、视频重配音与情绪表演配音、3D 资产与 Blender 4K 三维场景制作。
@@ -47,6 +47,10 @@ Carl Design 管的就是这一层：
 ```
 
 ```text
+/kling-anime 用这句话做一条 15 秒、16:9 的手绘动画，分开给我首帧和视频提示语：狗叼着牵引绳冲到门口，主人拿下来的却是宠物医院的病历本。
+```
+
+```text
 /film-review 帮我看这条 30 秒成片，评价表演和空间，指出该留用、局部修还是重做。
 ```
 
@@ -71,6 +75,7 @@ Carl Design 管的就是这一层：
 只装单个 Skill：
 
 ```bash
+npx skills add LearnPrompt/carl-design -g --skill kling-anime -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill blender-4k-world -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill video-redub -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a codex -y
@@ -80,11 +85,12 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 | Skill | 适用场景 | 核心交付 |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | 不确定该用哪个 Skill，或一个项目要串起好几个 Skill | 按素材和目标分流到下面九个 Skill；选题、口播、剪辑、发布交回 `carl-content-skills` |
+| [`carl-design`](skills/carl-design/SKILL.md) | 不确定该用哪个 Skill，或一个项目要串起好几个 Skill | 按素材和目标分流到下面十个 Skill；选题、口播、剪辑、发布交回 `carl-content-skills` |
 | [`color-logic`](skills/color-logic/SKILL.md) | 海报、品牌视觉、产品图、视频关键帧的配色分析、新建与保结构改色 | 视觉焦点诊断、颜色分工与色值参考、生图 Prompt 或锁定主体／文字／构图的英文编辑指令 |
 | [`ai-film-director`](skills/ai-film-director/SKILL.md) | 综合导演：从创意、剧本或参考发展完整方案，电影、广告、纪录片、动画、异世界都能做 | 创意核心、视觉研究转译、最小充分参考资产表、带时间轴的导演分镜、声音设计、最终视频 Prompt 与成片验收 |
 | [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | 电影写实：以可信人物、物质关系和电影语言为核心的剧情、商业、时装与实验影像 | 值得拍的银幕事件、导演方法研究与原创转译、角色与身份资产、表演、调度、色光、剪辑与声音设计、视频 Prompt |
 | [`animation-director`](skills/animation-director/SKILL.md) | 动画导演：二维手绘、定格与实验动画的短片、广告和音乐影像 | 动画规则卡（形状、美术、时间与运动）、关键姿势与形变、镜头与转场、声画关系、分镜与生成方案 |
+| [`kling-anime`](skills/kling-anime/SKILL.md) | 可灵动画导演：用一句话、一张图或现成剧本做可灵 4.5 Preview 二维手绘短片，新手从这个开始 | 首帧提示语、按秒排好的完整视频提示语、指定秒数的局部改稿；附[图文视频教程](https://learnprompt.github.io/carl-design/kling-anime/) |
 | [`film-review`](skills/film-review/SKILL.md) | 成片审查：已生成的视频、时间轴成片或上传影片的看片与验收 | 带时间码的亮点与问题、严重程度分级、保留／局部调整／重新生成建议、可复用经验 |
 | [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D 资产：用 Hyper3D 把参考图或已有模型做成能进项目的低模、绑骨角色 | 参考图检查、按用途选的面数与拓扑、骨架方案与自然语言骨骼编辑、自定义 FBX 动作接入、导出验收清单 |
 | [`blender-4k-world`](skills/blender-4k-world/SKILL.md) | Blender 4K 三维世界：从考据、程序化建场到多机/Colab 渲染与 0 帧重渲后期合成 | 开工硬件体检脚本、SVG 运镜图与左渲染右实拍盲审、三级渐进渲染、分片 SHA-256 合并、0 帧重渲换声/加片头管线 |
@@ -93,7 +99,18 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 ## 实测效果一览
 
-### 1. 配音与表演驱动：`video-redub` + `voice-acting`
+### 1. `kling-anime`：一句话做出 45 秒手绘动画
+
+**[打开小白教程（图文加视频）](https://learnprompt.github.io/carl-design/kling-anime/)**：从安装到出片一共六步，10 条带声音的成片和提示语都能直接看、直接复制。
+
+| 末日最后一个没洗头的人 | 一拳打到片尾 | 天狗，吐出来！ |
+| :---: | :---: | :---: |
+| <img src="assets/kling-anime/zombie-noodle.gif" alt="丧尸咬滑，大叔还在吃面" width="260" /> | <img src="assets/kling-anime/punch-credits.gif" alt="配角一路倒飞，抱住片尾字幕" width="260" /> | <img src="assets/kling-anime/tengu-chase.gif" alt="女将追着红绸天狗穿过山城" width="260" /> |
+| 丧尸咬滑了，大叔还在嚼同一口面 | 挨打的配角飞进片尾，抱住字幕刹车 | 百米红绸天狗在山城里乱卷，身形没有散 |
+
+*说明：成片用可灵 4.5 Preview 生成，动图没有声音。制作过程和已知瑕疵见 [案例记录](cases/kling-anime-01.md)，另有 [三套带首帧的完整提示语](cases/kling-anime-prompts.md)。*
+
+### 2. 配音与表演驱动：`video-redub` + `voice-acting`
 
 针对有杂音、干巴巴或无声的视频素材，`video-redub` 先自动抽帧看画面，再按物理材质和分秒节奏输出可直接复制进 Seed Audio 1.5 的四层提示语，并预留干净频段以便拆出人声、音效、配乐三条独立音轨：
 
@@ -109,7 +126,7 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 *说明：仓库内动图仅用于展示画面动作、表情起伏与真实分轨波形，声音质感与听感差异以带音轨原片回放为准。完整过程与校验数据见 [案例记录](cases/audio-redub-acting-01.md)。*
 
-### 2. 导演 Skill：生成前先审分镜
+### 3. 导演 Skill：生成前先审分镜
 
 下面的导演动图截自实际生成的成片，每段几秒，成片用 HappyWan 视频模型生成。在即梦画布里，先让导演 Skill 读一遍参考图和分镜提示语，挑出机位、物理和连续性上的问题，改好以后再生成。
 
@@ -134,7 +151,7 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 | :---: | :---: | :---: |
 | <img src="assets/director/animation-muay-thai.gif" alt="手绘风格泰拳动画" width="260" /> | <img src="assets/director/director-mecha.gif" alt="两台机甲在玻璃连廊里对战" width="260" /> | <img src="assets/director/director-punk.gif" alt="地下摇滚乐队鼓手特写" width="260" /> |
 
-### 3. `ai-film-director` 的经验来源：10 条 45 秒实测片
+### 4. `ai-film-director` 的经验来源：10 条 45 秒实测片
 
 `ai-film-director` 的导演经验来自这 10 条实测片，题材包括文戏、异世界、武戏、广告、复古卡通和手绘动画。每条片子在提示语里写清事件怎么一步步发生，再给每张参考图分好工，比如哪张定人物、哪张定场景、哪张定结构。
 
@@ -146,9 +163,9 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 | :---: | :---: | :---: |
 | <img src="assets/film/film-cd-player.gif" alt="复古便携 CD 机爆炸拆解" width="260" /> | <img src="assets/film/film-piano.gif" alt="卡通搬运工惊恐表情" width="260" /> | <img src="assets/film/film-upstairs.gif" alt="居民楼剖面里四户人家同时发出声音" width="260" /> |
 
-*说明：这组成片早于第 2 部分的四个导演 Skill。`ai-film-director` 是从这批片子里总结出来的，这些片子不是用现在这一版 Skill 生成的。*
+*说明：这组成片早于第 3 部分的四个导演 Skill。`ai-film-director` 是从这批片子里总结出来的，这些片子不是用现在这一版 Skill 生成的。*
 
-### 4. `hyper3d-asset-workflow`：AI 3D 模型的低模与骨骼绑定
+### 5. `hyper3d-asset-workflow`：AI 3D 模型的低模与骨骼绑定
 
 把 AI 生成的 3D 模型降到实际项目能用的面数，绑上骨骼，接入自己的动作，再导出到本地 3D 软件逐项检查。
 
@@ -163,7 +180,7 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 *说明：面数都是导出文件后在本地实测的。骨骼绑定实测 61 个关节，其中手指 30 个；自定义动作套用后导出了一条约 10.73 秒的完整动作。这个 Skill 核对过导出文件，也跑通了一次网页端的自定义 FBX 上传和导出；从生成到交付的全自动流程还没验证，详见 [核查结果](skills/hyper3d-asset-workflow/核查结果.md)。*
 
-### 5. `color-logic`：`SIGNAL` 海报配色诊断与局部改色
+### 6. `color-logic`：`SIGNAL` 海报配色诊断与局部改色
 
 目标：让观众第一眼先看到画面中央的声波。诊断后保留原有墨蓝与纸白基调，只给声波加一处朱橙色强调，避免大面积换色破坏海报结构：
 
@@ -188,6 +205,7 @@ carl-design/
     ├── ai-film-director/        # 综合导演与参考方法卡
     ├── cinematic-realism/       # 电影写实
     ├── animation-director/      # 动画导演
+    ├── kling-anime/             # 可灵手绘动画导演
     ├── film-review/             # 成片审查
     ├── hyper3d-asset-workflow/  # 3D 低模与骨骼绑定
     ├── blender-4k-world/        # Blender 4K 三维世界重建与多机/Colab 加速

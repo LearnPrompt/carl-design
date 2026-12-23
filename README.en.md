@@ -17,7 +17,7 @@ Most AI visuals go wrong before the prompt is written: nobody decided **what the
 Carl Design works on that layer:
 
 1. **Design decisions before generation prompts**: Replace vague adjectives like "cinematic" or "premium" with concrete visual hierarchy, color roles, camera intent, and observable acting beats.
-2. **One standard across stills, video, audio, and 3D**: `color-logic` handles focal point, color allocation, and structure-safe edits for posters, brands, and products. Moving images go to four directing skills, each covering one job: `ai-film-director` builds the full directing plan, `cinematic-realism` focuses on believable characters, performance, and cinematic language, `animation-director` focuses on hand-drawn, stop-motion, and experimental animation, and `film-review` reviews finished videos; each works on its own. Audio goes to two skills: `video-redub` extracts frames and writes 4-layer Seed Audio 1.5 redubbing prompts designed for clean 3-stem separation, and `voice-acting` turns flat lines into expressive Seed TTS 3.0 scripts validated against all 86 official inline tags. 3D goes to two skills: `hyper3d-asset-workflow` handles low-poly, rigging, motion import, and export checks for standalone assets, while `blender-4k-world` builds photoreal 4K 3D worlds in Blender with 3-tier progressive rendering, multi-machine/Colab segment scheduling, and 0-frame-rerender finishing.
+2. **One standard across stills, video, audio, and 3D**: `color-logic` handles focal point, color allocation, and structure-safe edits for posters, brands, and products. Moving images go to five directing skills, each covering one job: `ai-film-director` builds the full directing plan, `cinematic-realism` focuses on believable characters, performance, and cinematic language, `animation-director` focuses on hand-drawn, stop-motion, and experimental animation, `kling-anime` turns one sentence into first-frame and video prompts for hand-drawn Kling shorts, and `film-review` reviews finished videos; each works on its own. Audio goes to two skills: `video-redub` extracts frames and writes 4-layer Seed Audio 1.5 redubbing prompts designed for clean 3-stem separation, and `voice-acting` turns flat lines into expressive Seed TTS 3.0 scripts validated against all 86 official inline tags. 3D goes to two skills: `hyper3d-asset-workflow` handles low-poly, rigging, motion import, and export checks for standalone assets, while `blender-4k-world` builds photoreal 4K 3D worlds in Blender with 3-tier progressive rendering, multi-machine/Colab segment scheduling, and 0-frame-rerender finishing.
 3. **Grounded in real production cases**: Every skill distills proven workflows, visual comparisons, and review checklists from real projects. Each new project is logged end to end in [`cases/`](cases/README.md), so the next similar problem starts from what actually worked.
 
 > How it relates to `carl-content-skills`: `carl-content-skills` handles topics, articles, scripts, editing, and publishing. **Carl Design focuses strictly on visual design, filmmaking, and sound**: color, posters, art direction, film and animation directing plans, finished-video review, video redubbing & voice acting, 3D assets, and Blender 4K 3D world production.
@@ -47,6 +47,10 @@ Drop in an image, a brief, or a story idea. If you're not sure which skill fits,
 ```
 
 ```text
+/kling-anime Turn this into a 15-second 16:9 hand-drawn short, with separate first-frame and video prompts: a dog runs to the door with its leash, but its owner takes down a vet record instead.
+```
+
+```text
 /film-review Review this 30-second cut. Assess the acting and space, and tell me what to keep, fix locally, or regenerate.
 ```
 
@@ -71,6 +75,7 @@ Skills chain within one project: a directing skill sets the plan → `color-logi
 Install a single skill:
 
 ```bash
+npx skills add LearnPrompt/carl-design -g --skill kling-anime -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill blender-4k-world -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill video-redub -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a codex -y
@@ -80,11 +85,12 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 | Skill | Best For | Core Deliverables |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | Not sure which skill to use, or a project that chains several skills | Routes to the nine skills below; hands topics, scripts, editing, and publishing back to `carl-content-skills` |
+| [`carl-design`](skills/carl-design/SKILL.md) | Not sure which skill to use, or a project that chains several skills | Routes to the ten skills below; hands topics, scripts, editing, and publishing back to `carl-content-skills` |
 | [`color-logic`](skills/color-logic/SKILL.md) | Color analysis, creation, and structure-preserving recoloring for posters, brands, products, and video keyframes | Focal-point diagnosis, color role allocation with HEX targets, generation prompt or locked-structure English edit prompt |
 | [`ai-film-director`](skills/ai-film-director/SKILL.md) | General directing: full plans from an idea, script, or references for films, commercials, documentaries, animation, and worldbuilding | Core concept, visual research translation, minimal reference-asset plan, timed storyboard, sound direction, final video prompt, and review checklist |
 | [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | Cinematic realism: narrative, commercial, fashion, and experimental films built on believable characters, physical worlds, and film language | A screen event worth shooting, director-method research turned into original choices, character and identity assets, performance, blocking, light and color, editing, sound, video prompt |
 | [`animation-director`](skills/animation-director/SKILL.md) | Animation directing: hand-drawn, stop-motion, and experimental shorts, ads, and music videos | Animation rule card (shape, art, timing, motion), key poses and deformation, camera and transitions, sound-picture design, storyboard and generation plan |
+| [`kling-anime`](skills/kling-anime/SKILL.md) | Kling animation directing: hand-drawn shorts for Kling 4.5 Preview from one sentence, an image, or a script. Beginners start here | First-frame prompt, full second-by-second video prompt, targeted rewrites of chosen seconds, plus an [illustrated video tutorial](https://learnprompt.github.io/carl-design/kling-anime/) (Chinese) |
 | [`film-review`](skills/film-review/SKILL.md) | Finished-video review: generated clips, timeline cuts, or uploaded films | Timecoded highlights and issues, severity levels, keep / local fix / regenerate recommendations, reusable lessons |
 | [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D assets: turn reference images or existing models into project-ready low-poly, rigged characters with Hyper3D | Reference-image checks, polycount and topology by use case, skeleton plan and natural-language bone editing, custom FBX motion, export checklist |
 | [`blender-4k-world`](skills/blender-4k-world/SKILL.md) | Blender 4K 3D worlds: photoreal scene reconstruction, multi-machine/Colab rendering, and 0-frame-rerender finishing | Hardware preflight script, SVG camera map & render-vs-photo blind review, 3-tier progressive rendering, SHA-256 segment assembly, 0-frame-rerender audio/title pipeline |
@@ -93,7 +99,18 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 ## Sample Outputs
 
-### 1. Video redubbing & audio-driven acting: `video-redub` + `voice-acting`
+### 1. `kling-anime`: one sentence to a 45-second hand-drawn short
+
+**[Open the beginner tutorial with video](https://learnprompt.github.io/carl-design/kling-anime/)** (in Chinese): six steps from install to finished clip, with 10 films with sound and prompts you can copy.
+
+| The Last Unwashed Man | Punched into the Credits | Spit It Out, Tengu! |
+| :---: | :---: | :---: |
+| <img src="assets/kling-anime/zombie-noodle.gif" alt="A zombie bite slips while the man keeps eating noodles" width="260" /> | <img src="assets/kling-anime/punch-credits.gif" alt="A stuntman flies backward and grabs the end credits" width="260" /> | <img src="assets/kling-anime/tengu-chase.gif" alt="A warrior chases a red silk Tengu through a mountain town" width="260" /> |
+| The bite slips off; he is still chewing the same noodles | Punched out of the film, he brakes on the end credits | A 100-metre silk Tengu whips through town and holds its shape |
+
+*Note: Films were generated with Kling 4.5 Preview; the GIFs have no sound. See the [case log](cases/kling-anime-01.md) for the process and known flaws, and [three full prompt sets with first frames](cases/kling-anime-prompts.md) (both in Chinese).*
+
+### 2. Video redubbing & audio-driven acting: `video-redub` + `voice-acting`
 
 For noisy, dry, or silent clips, `video-redub` extracts frames first, then writes a copy-ready 4-layer Seed Audio 1.5 prompt anchored to concrete physical foley and exact timestamps, keeping frequency headroom clean for 3-track stem separation (Vocal / SFX / BGM):
 
@@ -109,7 +126,7 @@ When a line needs natural breath, coughing, whispers, or audio-driven facial act
 
 *Note: Silent GIFs show visual timing, facial micro-expressions, and real exported waveforms; actual sound fidelity and stem listening require the full clips with audio. Full workflow and validation notes are in the [case log](cases/audio-redub-acting-01.md) (Chinese).*
 
-### 2. Directing skills: review the storyboard before generating
+### 3. Directing skills: review the storyboard before generating
 
 Every directing animation below is a few seconds clipped from an actually generated film (generated with the HappyWan video model). Inside the Jimeng (Dreamina) canvas, a directing skill first reads the reference images and the storyboard prompt, flags camera, physics, and continuity problems, and only then does the shot get generated.
 
@@ -134,7 +151,7 @@ More genres directed in the same canvas:
 | :---: | :---: | :---: |
 | <img src="assets/director/animation-muay-thai.gif" alt="Hand-drawn Muay Thai animation" width="260" /> | <img src="assets/director/director-mecha.gif" alt="Two mechs fighting in a glass skybridge" width="260" /> | <img src="assets/director/director-punk.gif" alt="Close-up of an underground rock drummer" width="260" /> |
 
-### 3. Where `ai-film-director` comes from: ten 45-second test films
+### 4. Where `ai-film-director` comes from: ten 45-second test films
 
 `ai-film-director` distills its directing lessons from these ten films, which span quiet drama, worldbuilding, fights, commercials, retro cartoons, and hand-drawn animation. Each prompt spells out how events unfold step by step, and each reference image has one job: who, where, or how the object is built.
 
@@ -146,9 +163,9 @@ More genres directed in the same canvas:
 | :---: | :---: | :---: |
 | <img src="assets/film/film-cd-player.gif" alt="Exploded view of a retro portable CD player" width="260" /> | <img src="assets/film/film-piano.gif" alt="A cartoon mover's horrified face" width="260" /> | <img src="assets/film/film-upstairs.gif" alt="Four apartments in a building cross-section make noise together" width="260" /> |
 
-*Note: These films predate the directing skills in section 2. `ai-film-director` was distilled from them, so they were not generated with the current version of the skill.*
+*Note: These films predate the directing skills in section 3. `ai-film-director` was distilled from them, so they were not generated with the current version of the skill.*
 
-### 4. `hyper3d-asset-workflow`: low-poly and rigging for AI-generated 3D
+### 5. `hyper3d-asset-workflow`: low-poly and rigging for AI-generated 3D
 
 Bring AI-generated 3D models down to a polycount a real project can use, rig them, retarget your own motion, and verify every export in local 3D software.
 
@@ -163,7 +180,7 @@ Bring AI-generated 3D models down to a polycount a real project can use, rig the
 
 *Note: All face counts were measured on the exported files. The rig has 61 joints, 30 of them in the fingers; the retargeted custom motion exported as one complete clip of about 10.73 seconds. This skill has verified the exported files and one web upload-retarget-export run of a custom FBX; fully automated end-to-end generation is not yet verified. See the [verification notes](skills/hyper3d-asset-workflow/核查结果.md) (Chinese).*
 
-### 5. `color-logic`: `SIGNAL` Poster Diagnosis & Targeted Recolor
+### 6. `color-logic`: `SIGNAL` Poster Diagnosis & Targeted Recolor
 
 Goal: make the center soundwave the first thing viewers see. The diagnosis keeps the ink-blue and paper-white base and adds a single vermilion-orange accent on the soundwave instead of repainting the whole poster:
 
@@ -188,6 +205,7 @@ carl-design/
     ├── ai-film-director/        # General directing & reference playbooks
     ├── cinematic-realism/       # Cinematic realism
     ├── animation-director/      # Animation directing
+    ├── kling-anime/             # Kling hand-drawn animation directing
     ├── film-review/             # Finished-video review
     ├── hyper3d-asset-workflow/  # 3D low-poly and rigging
     ├── blender-4k-world/        # Blender 4K 3D world reconstruction & multi-machine acceleration

@@ -17,7 +17,7 @@ AI によるビジュアル生成が破綻する原因の多くは、プロン�
 Carl Design はその設計層を担います：
 
 1. **生成前に設計判断を固める**：「高級感」「映画的」といった抽象語を並べる代わりに、視線誘導、色の役割分担、カメラ意図、観察できる演技の流れを具体化します。
-2. **静止画・映像・音声・3D を一貫した基準で扱う**：ポスター・ブランド・商品の配色と焦点設計は `color-logic` が担当します。映像は 4 つの監督 Skill で分担します：`ai-film-director` は監督プラン全体、`cinematic-realism` は信じられる人物・演技・映画的な視聴覚言語、`animation-director` は手描き・ストップモーション・実験アニメ、`film-review` は完成映像の審査で、どれも単独で使えます。音声は 2 つの Skill で分担します：`video-redub` はフレーム抽出から Seed Audio 1.5 の 4 層再アフレコ設計と 3 トラック分離までを担当し、`voice-acting` は Seed TTS 3.0 公式の 86 制御タグで感情曲線と非言語表現を組み込みます。3D は 2 つの Skill で分担します：`hyper3d-asset-workflow` は単体アセットのローポリ化・リギング・書き出し検収を、`blender-4k-world` は Blender によるフォトリアル 4K 三次元世界構築、3 段階レンダリング、複数台／Colab 分散処理、0 フレーム再レンダリング仕上げを担当します。
+2. **静止画・映像・音声・3D を一貫した基準で扱う**：ポスター・ブランド・商品の配色と焦点設計は `color-logic` が担当します。映像は 5 つの監督 Skill で分担します：`ai-film-director` は監督プラン全体、`cinematic-realism` は信じられる人物・演技・映画的な視聴覚言語、`animation-director` は手描き・ストップモーション・実験アニメ、`kling-anime` は一文から Kling 用手描き短編の最初のフレームと動画プロンプトを作成、`film-review` は完成映像の審査で、どれも単独で使えます。音声は 2 つの Skill で分担します：`video-redub` はフレーム抽出から Seed Audio 1.5 の 4 層再アフレコ設計と 3 トラック分離までを担当し、`voice-acting` は Seed TTS 3.0 公式の 86 制御タグで感情曲線と非言語表現を組み込みます。3D は 2 つの Skill で分担します：`hyper3d-asset-workflow` は単体アセットのローポリ化・リギング・書き出し検収を、`blender-4k-world` は Blender によるフォトリアル 4K 三次元世界構築、3 段階レンダリング、複数台／Colab 分散処理、0 フレーム再レンダリング仕上げを担当します。
 3. **実案件の検証から継続的に磨く**：実際の制作事例で確かめた手順、比較サンプル、確認ポイントを Skill 化しています。新しいプロジェクトは企画から完成まで [`cases/`](cases/README.md) に記録し、次に似た課題が出たときに参照できます。
 
 > `carl-content-skills` との役割分担：`carl-content-skills` は企画選定・記事執筆・動画台本・編集・公開を担当し、**Carl Design はビジュアル・映像・音声設計そのもの**（配色、ポスター、アートディレクション、映画・アニメの監督設計、完成映像の審査、動画の再アフレコと演技音声、3D アセット、Blender 4K 三次元世界制作）に専念します。
@@ -47,6 +47,10 @@ Carl Design はその設計層を担います：
 ```
 
 ```text
+/kling-anime この一文を 15 秒・16:9 の手描きアニメにして、最初のフレームと動画のプロンプトを分けて出して：犬がリードをくわえて玄関へ走るが、飼い主が手に取ったのは動物病院の診察記録だった。
+```
+
+```text
 /film-review この 30 秒の完成映像を見て、演技と空間を評価し、そのまま使うか、部分修正か、再生成かを判断して。
 ```
 
@@ -71,6 +75,7 @@ Carl Design はその設計層を担います：
 個別にインストールする場合：
 
 ```bash
+npx skills add LearnPrompt/carl-design -g --skill kling-anime -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill blender-4k-world -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill video-redub -a claude-code -a codex -y
 npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a codex -y
@@ -80,11 +85,12 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 | Skill | 主な用途 | 主な成果物 |
 | --- | --- | --- |
-| [`carl-design`](skills/carl-design/SKILL.md) | どの Skill を使うか迷うとき、複数の Skill をつなぐ案件 | 下の 9 つの Skill へ振り分け。企画・台本・編集・公開は `carl-content-skills` へ戻す |
+| [`carl-design`](skills/carl-design/SKILL.md) | どの Skill を使うか迷うとき、複数の Skill をつなぐ案件 | 下の 10 の Skill へ振り分け。企画・台本・編集・公開は `carl-content-skills` へ戻す |
 | [`color-logic`](skills/color-logic/SKILL.md) | ポスター、ブランド、商品画像、動画キーフレームの配色分析・新規設計・構造維持リカラー | 視線焦点の診断、色役割と HEX 目標値、生成プロンプトまたは文字・構図を固定した英語編集プロンプト |
 | [`ai-film-director`](skills/ai-film-director/SKILL.md) | 総合監督：アイデア・脚本・参考資料から監督プラン全体を組む。映画、CM、ドキュメンタリー、アニメ、異世界制作 | 企画の核、リサーチ翻訳、必要最小限の参照アセット計画、時間軸つき絵コンテ、音響設計、最終動画プロンプト、検収チェック |
 | [`cinematic-realism`](skills/cinematic-realism/SKILL.md) | 映画リアリズム：信じられる人物・物質関係・映画言語を軸にしたドラマ、CM、ファッション、実験映像 | 撮る価値のあるスクリーン上の出来事、監督手法の研究とオリジナルへの翻訳、人物と身元アセット、演技、ブロッキング、光と色、編集、音響、動画プロンプト |
 | [`animation-director`](skills/animation-director/SKILL.md) | アニメ監督：手描き・ストップモーション・実験アニメの短編、CM、音楽映像 | アニメのルールカード（形・美術・タイミング・動き）、キーポーズと変形、カメラとトランジション、音と画の関係、絵コンテと生成プラン |
+| [`kling-anime`](skills/kling-anime/SKILL.md) | Kling アニメ監督：一文、画像、脚本から Kling 4.5 Preview の手描き短編を作る。初心者はここから | 最初のフレームのプロンプト、秒単位の動画プロンプト、指定した秒数だけの修正。[動画つきチュートリアル](https://learnprompt.github.io/carl-design/kling-anime/)（中国語）あり |
 | [`film-review`](skills/film-review/SKILL.md) | 完成映像の審査：生成済み動画、タイムライン完成版、アップロード映像の確認と検収 | タイムコード付きの見どころと問題点、重大度の分類、そのまま使う／部分修正／再生成の提案、再利用できる知見 |
 | [`hyper3d-asset-workflow`](skills/hyper3d-asset-workflow/SKILL.md) | 3D アセット：Hyper3D で参照画像や既存モデルを、案件で使えるローポリ・リグ付きキャラクターにする | 参照画像のチェック、用途別のポリゴン数とトポロジー、骨格案と自然言語でのボーン編集、カスタム FBX モーション、書き出し検収リスト |
 | [`blender-4k-world`](skills/blender-4k-world/SKILL.md) | Blender 4K 三次元世界：考証・プロシージャル構築から複数台／Colab レンダリング、0 フレーム再レンダリング仕上げまで | 環境診断スクリプト、SVG カメラ経路図と実写比較ブラインド審査、3 段階レンダリング、SHA-256 カット統合、0 フレーム再レンダリング音声・タイトル工程 |
@@ -93,7 +99,18 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 ## 実制作サンプル
 
-### 1. 再アフレコと音声駆動の演技：`video-redub` + `voice-acting`
+### 1. `kling-anime`：一文から 45 秒の手描きアニメへ
+
+**[動画つき初心者チュートリアルを開く](https://learnprompt.github.io/carl-design/kling-anime/)**（中国語）：インストールから完成まで 6 ステップ。音声つきの作品 10 本とプロンプトをそのまま見て、コピーできます。
+
+| 終末で最後の髪を洗っていない男 | 一発でエンドロールまで | 天狗、吐き出せ！ |
+| :---: | :---: | :---: |
+| <img src="assets/kling-anime/zombie-noodle.gif" alt="ゾンビの歯が滑り、男は麺を食べ続ける" width="260" /> | <img src="assets/kling-anime/punch-credits.gif" alt="脇役が後ろへ飛び、エンドロールにつかまる" width="260" /> | <img src="assets/kling-anime/tengu-chase.gif" alt="女武者が赤い絹の天狗を追って山の町を駆ける" width="260" /> |
+| 歯が滑っても、男は同じ一口を噛み続ける | 殴られた脇役がエンドロールにつかまって止まる | 全長 100 メートルの天狗が暴れても形が崩れない |
+
+*注：作品は Kling 4.5 Preview で生成し、GIF に音声はありません。制作過程と既知の不具合は[事例記録](cases/kling-anime-01.md)、最初のフレームつきの全文は[プロンプト 3 セット](cases/kling-anime-prompts.md)を参照してください（いずれも中国語）。*
+
+### 2. 再アフレコと音声駆動の演技：`video-redub` + `voice-acting`
 
 雑音がある動画や無音 AI 素材に対し、`video-redub` はまずフレームを抽出して画面を確認し、具体的な物理素材と秒単位のタイミングで Seed Audio 1.5 にそのまま貼れる 4 層プロンプトを組みます。後から声・効果音・BGM の 3 トラックにきれいに分離できる帯域設計も含めます：
 
@@ -109,7 +126,7 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 
 *注：GIF は画面のタイミング・微表情の変化・書き出した実測波形を示すためのものです。実際の音質やトラック分離の聴感差は音声付き原版で確認します。詳しい手順と検証結果は[事例記録](cases/audio-redub-acting-01.md)（中国語）を参照してください。*
 
-### 2. 監督 Skill：生成前に絵コンテを審査する
+### 3. 監督 Skill：生成前に絵コンテを審査する
 
 以下の監督サンプル GIF はすべて実際に生成した完成映像（HappyWan 動画モデルで生成）から数秒ずつ切り出したものです。即夢（Dreamina）のキャンバス上で、まず監督 Skill に参照画像と絵コンテのプロンプトを読ませ、カメラ・物理・連続性の問題を洗い出してから生成します。
 
@@ -134,7 +151,7 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 | :---: | :---: | :---: |
 | <img src="assets/director/animation-muay-thai.gif" alt="手描き調のムエタイアニメ" width="260" /> | <img src="assets/director/director-mecha.gif" alt="ガラスの連絡通路で戦う 2 体のメカ" width="260" /> | <img src="assets/director/director-punk.gif" alt="アンダーグラウンドロックのドラマーのアップ" width="260" /> |
 
-### 3. `ai-film-director` の出どころ：45 秒のテスト映像 10 本
+### 4. `ai-film-director` の出どころ：45 秒のテスト映像 10 本
 
 `ai-film-director` の監督ノウハウはこの 10 本から抽出したものです。会話劇、異世界、アクション、CM、レトロカートゥーン、手描きアニメまで扱っています。どの作品もプロンプトで出来事が一歩ずつどう起きるかを書き、参照画像には「誰か」「どこか」「どういう構造か」と一枚ずつ役割を与えました。
 
@@ -146,9 +163,9 @@ npx skills add LearnPrompt/carl-design -g --skill voice-acting -a claude-code -a
 | :---: | :---: | :---: |
 | <img src="assets/film/film-cd-player.gif" alt="レトロなポータブル CD プレーヤーの分解図" width="260" /> | <img src="assets/film/film-piano.gif" alt="カートゥーンの運送屋が青ざめる" width="260" /> | <img src="assets/film/film-upstairs.gif" alt="集合住宅の断面で 4 世帯が同時に音を出す" width="260" /> |
 
-*注：この 10 本は第 2 部の監督 Skill より前に作ったものです。`ai-film-director` はこれらから抽出したもので、現行バージョンの Skill で生成した映像ではありません。*
+*注：この 10 本は第 3 部の監督 Skill より前に作ったものです。`ai-film-director` はこれらから抽出したもので、現行バージョンの Skill で生成した映像ではありません。*
 
-### 4. `hyper3d-asset-workflow`：AI 3D モデルのローポリ化とリギング
+### 5. `hyper3d-asset-workflow`：AI 3D モデルのローポリ化とリギング
 
 AI 生成の 3D モデルを実案件で使えるポリゴン数まで減らし、ボーンを入れ、自分のモーションを適用し、書き出したファイルをローカルの 3D ソフトで一つずつ確認します。
 
@@ -163,7 +180,7 @@ AI 生成の 3D モデルを実案件で使えるポリゴン数まで減らし�
 
 *注：面数はすべて書き出したファイルをローカルで実測した値です。リグは 61 関節で、そのうち 30 が指。カスタムモーションは約 10.73 秒の 1 クリップとして書き出されました。この Skill で確認済みなのは書き出しファイルの検査と、Web 版でのカスタム FBX のアップロード・適用・書き出し 1 回分です。生成から納品までの完全自動フローは未検証です。詳しくは[検証結果](skills/hyper3d-asset-workflow/核查结果.md)（中国語）を参照してください。*
 
-### 5. `color-logic`：`SIGNAL` ポスターの配色診断と部分リカラー
+### 6. `color-logic`：`SIGNAL` ポスターの配色診断と部分リカラー
 
 目標：中央の音波を第一視認ポイントにすること。診断に基づき、濃紺と紙白のベースを保ったまま音波だけに朱オレンジを差し、ポスター構造を壊さず焦点を確立しています：
 
@@ -188,6 +205,7 @@ carl-design/
     ├── ai-film-director/        # 総合監督とリファレンス
     ├── cinematic-realism/       # 映画リアリズム
     ├── animation-director/      # アニメ監督
+    ├── kling-anime/             # Kling 手描きアニメ監督
     ├── film-review/             # 完成映像の審査
     ├── hyper3d-asset-workflow/  # 3D ローポリとリギング
     ├── blender-4k-world/        # Blender 4K 三次元世界再構築と複数台／Colab 高速化
